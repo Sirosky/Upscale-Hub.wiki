@@ -33,7 +33,7 @@ This section provides an overview of the guiding principles I follow while train
 
 ---
 
-**Depth of Field and Intentional Blur Retention**: DOF/blur effects are extremely common in modern anime, and present even in older anime. While it can be tempting to sharpen the crap out of everything on the screen (see AniScaleV1 below), such an approach can create odd-looking results when it brings into focus items that should be out of focus. Aside from AniScaleV1, which is the first model I ever released, all my models are trained to handle blur effects appropriately.
+**Depth of Field and Intentional Blur Retention**: DOF/blur effects are extremely common in modern anime, and present even in older anime. While it can be tempting to sharpen the crap out of everything on the screen, such an approach can create odd-looking results when it brings into focus items that should be out of focus. Aside from AniScaleV1, which is the first model I ever released, all my models are trained to handle blur effects appropriately.
 
 ![image](https://github.com/Sirosky/Sirosky-Upscaling-Models/assets/2752448/f560bd4c-6f42-425e-87ed-33fa4c8275ca)![image](https://github.com/Sirosky/Sirosky-Upscaling-Models/assets/2752448/36d51e5d-193c-4923-a631-33d8a40a1727)
 
