@@ -2,7 +2,7 @@
 
 This guide is directed towards complete beginners that have never upscaled a video in their life. The objective of this guide is to keep things as simple as possible. As a result, there will be more complicated concepts and methodologies that are out of scope here.
 
-This guide only covers the use of chaiNNer for upscaling. enhancr is a great option as well. Refer to the enhancr or chaiNNer? section for a discussion of which to pick.
+This guide only covers the use of chaiNNer for upscaling. enhancr is a great option as well. Refer to the [enhancr or chaiNNer?](https://github.com/Sirosky/Sirosky-Upscaling-Models/wiki/How-to-Upscale-a-Video-Using-chaiNNer-(Step-by-Step)#enhancr-or-chainner) section for a discussion of which to pick.
 
 # Prerequisites
 
@@ -33,7 +33,7 @@ A computer not from the stone ages. That being said, having a good GPU, especial
 * Selecting a good model for the source is very important. For example, if you instructed someone on how to draw a cartoon, you wouldn't give them those same instructions to draw a realistic image. 
 
 1. The vast majority of models can be found on [OpenModelDB](https://openmodeldb.info/). You can filter and sort to your heart's content. But for simplicity's sake, I'll assume you're upscaling a modern anime. To that end, download [Ani4K](https://openmodeldb.info/models/2x-Ani4K).
-2. The download should be a file with the extension .pth. If you have a nvidia GPU, you can continue to the next step. If you have an AMD GPU or Intel GPU, please refer to the Converting the Model section first.
+2. The download should be a file with the extension .pth. If you have a nvidia GPU, you can continue to the next step. If you have an AMD GPU or Intel GPU, please refer to the [Converting the Model](https://github.com/Sirosky/Sirosky-Upscaling-Models/wiki/How-to-Upscale-a-Video-Using-chaiNNer-(Step-by-Step)#converting-the-model-for-amd-gpus-or-intel-gpus) section first.
 
 # Actually Upscaling!
 
