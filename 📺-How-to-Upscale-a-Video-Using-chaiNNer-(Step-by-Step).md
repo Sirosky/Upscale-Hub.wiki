@@ -53,7 +53,7 @@ A computer not from the stone ages. That being said, having a good GPU, especial
 ![image](https://github.com/Sirosky/Sirosky-Upscaling-Models/assets/2752448/3a28bc00-e991-48c5-bd3d-291cf76d9aec)
 3.  Hit the big green button to proceed with the conversion.
 ![image](https://github.com/Sirosky/Sirosky-Upscaling-Models/assets/2752448/50f74b8d-f98c-4d6b-970b-1f25a5966e2c)
-4. Once converted, return to the Actually Upscaling! section and we can get to to the fun part. :)
+4. Once converted, return to the [Actually Upscaling!](https://github.com/Sirosky/Sirosky-Upscaling-Models/wiki/%F0%9F%93%BA-How-to-Upscale-a-Video-Using-chaiNNer-(Step-by-Step)) section and we can get to to the fun part. :)
 
 # enhancr or chaiNNer?
 
