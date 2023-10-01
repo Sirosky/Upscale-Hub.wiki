@@ -2,7 +2,7 @@
 
 This guide is directed towards complete beginners that have never upscaled a video in their life. The objective of this guide is to keep things as simple as possible. As a result, there will be more complicated concepts and methodologies that are out of scope here.
 
-This guide only covers the use of chaiNNer for upscaling. enhancr is a great option as well. Refer to the [enhancr or chaiNNer?](https://github.com/Sirosky/Sirosky-Upscaling-Models/wiki/How-to-Upscale-a-Video-Using-chaiNNer-(Step-by-Step)#enhancr-or-chainner) section for a discussion of which to pick.
+This guide only covers the use of chaiNNer for upscaling. enhancr is a great option as well. Refer to the [Picking Between chaiNNer and enhancr](https://github.com/Sirosky/Sirosky-Upscaling-Models/wiki/%F0%9F%A4%94-Picking-Between-chaiNNer-and-enhancr) page for a discussion of which to pick.
 
 # Prerequisites
 
@@ -55,12 +55,6 @@ A computer not from the stone ages. That being said, having a good GPU, especial
 3.  Hit the big green button to proceed with the conversion.
 ![image](https://github.com/Sirosky/Sirosky-Upscaling-Models/assets/2752448/50f74b8d-f98c-4d6b-970b-1f25a5966e2c)
 4. Once converted, return to the [Actually Upscaling!](https://github.com/Sirosky/Sirosky-Upscaling-Models/wiki/%F0%9F%93%BA-How-to-Upscale-a-Video-Using-chaiNNer-(Step-by-Step)) section and we can get to to the fun part. :)
-
-# enhancr or chaiNNer?
-
-Both enhancr and chaiNNer support video inference. However, chaiNNer is more of a multi-purpose image and video utility rather than a dedicated video upscaling application. enhancr is dedicated to video upscaling, interpolation and restoration. As a result, it is substantially faster than chaiNNer-- even in its free tier. The [paid tier](https://www.patreon.com/mafiosnik), unlocked at $7.50 per month on Patreon, supports tensorrt inference. I won't bore you with the technical mumbo jumbo of tensorrt-- it is effectively just a massive speedboost (think 5x faster or more) for nvidia GPUs. So if you have a lot of episodes of the Simpsons to get through, and have a nvidia GPU and don't mind shelling out some cash, then enhancr is hands-down the far better solution. This guide won't cover setting up enhancr, as fulsome documentation is available [here](https://github.com/mafiosnik777/enhancr/wiki). 
-
-That being said, despite being slower, chaiNNer is still a great option because of its broad utility. It also supports a wider array of models than enhancr. If you want to upscale individual images, manga/comics, Stable Diffusion or Midjourney output etc., chaiNNer is the way to go.
 
 
 
