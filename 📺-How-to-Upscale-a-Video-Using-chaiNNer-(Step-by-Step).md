@@ -20,7 +20,7 @@ A computer not from the stone ages. That being said, having a good GPU, especial
  
 # Create a Chain
 
-1. chaiNNer has a node-based interface. While it's not too hard to get started, we already have pre-made chains (chains are  for upscaling videos so why reinvent the wheel? We'll be downloading chains created by fellow community member Kim2091. If you have a nvidia GPU, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/Pytorch/Simple%20Video%20Iterator.chn). If you have an AMD GPU, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/NCNN/Simple%20Video%20Iterator.chn). If you have an integrated GPU or something else, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/ONNX/Simple%20Video%20Iterator.chn). To download, just hit the button on the top right.
+1. chaiNNer has a node-based interface. While it's not too hard to get started, we already have pre-made chains (chains are  for upscaling videos so why reinvent the wheel? We'll be downloading chains created by fellow community member Kim2091. If you have a nvidia GPU, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/Pytorch/Simple%20Video%20Iterator.chn). If you have an AMD GPU or Intel GPU, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/NCNN/Simple%20Video%20Iterator.chn). To download, just hit the button on the top right.
 ![image](https://github.com/Sirosky/Sirosky-Upscaling-Models/assets/2752448/f14c00eb-d381-4244-97d8-358be465be95)
 2. Open the chain in chaiNNer, or drag in the .chn file into chaiNNer.
 3. You should be greeted with something like this.
@@ -48,9 +48,8 @@ A computer not from the stone ages. That being said, having a good GPU, especial
 
 # Converting the Model (for AMD GPUs or Intel GPUs)
 
-1. AMD GPUs and Intel GPUs do not work with Pytorch models in chaiNNer, and as most models are distributed in Pytorch form (.pth extension), AMD / Intel GPU users will have to use NCNN and ONNX respectively.
-2. Fortunately, converting a Pytorch model to NCNN or ONNX is easily done in chaiNNer, as shown below. You can find the nodes by using the search function on the left hand bar. Remember-- you're creating one or the other. If you're on an Intel GPU, use the above chain to convert to ONNX, if you're on an AMD GPU, use the below chain to convert to NCNN.
-![image](https://github.com/Sirosky/Sirosky-Upscaling-Models/assets/2752448/3a28bc00-e991-48c5-bd3d-291cf76d9aec)
+1. AMD GPUs and Intel GPUs do not work with Pytorch models in chaiNNer, and as most models are distributed in Pytorch form (.pth extension) AMD / Intel GPU users will have to use NCNN.
+2. Fortunately, converting a Pytorch model to NCNN is easily done in chaiNNer, as shown below. Simply download [this chain](https://github.com/Sirosky/Sirosky-Upscaling-Models/blob/main/Chains/PTH%20to%20NCNN.chn), and drag in the .pth model for conversion.
 3.  Hit the big green button to proceed with the conversion.
 ![image](https://github.com/Sirosky/Sirosky-Upscaling-Models/assets/2752448/50f74b8d-f98c-4d6b-970b-1f25a5966e2c)
 4. Once converted, return to the [Actually Upscaling!](https://github.com/Sirosky/Sirosky-Upscaling-Models/wiki/%F0%9F%93%BA-How-to-Upscale-a-Video-Using-chaiNNer-(Step-by-Step)) section and we can get to to the fun part. :)
