@@ -20,9 +20,8 @@ A computer not from the stone ages. That being said, having a good GPU, especial
  
 # Create a Chain
 
-1. chaiNNer has a node-based interface. While it's not too hard to get started, we already have pre-made chains (chains are  for upscaling videos so why reinvent the wheel? We'll be downloading chains created by fellow community member Kim2091. If you have a nvidia GPU, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/Pytorch/Simple%20Video%20Iterator.chn). If you have an AMD GPU, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/NCNN/Simple%20Video%20Iterator.chn). If you have an integrated GPU or something else, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/ONNX/Simple%20Video%20Iterator.chn). 
+1. chaiNNer has a node-based interface. While it's not too hard to get started, we already have pre-made chains (chains are  for upscaling videos so why reinvent the wheel? We'll be downloading chains created by fellow community member Kim2091. If you have a nvidia GPU, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/Pytorch/Simple%20Video%20Iterator.chn). If you have an AMD GPU, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/NCNN/Simple%20Video%20Iterator.chn). If you have an integrated GPU or something else, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/ONNX/Simple%20Video%20Iterator.chn). To download, just hit the button on the top right.
 ![image](https://github.com/Sirosky/Sirosky-Upscaling-Models/assets/2752448/f14c00eb-d381-4244-97d8-358be465be95)
-To download, just hit the button on the top right.
 2. Open the chain in chaiNNer, or drag in the .chn file into chaiNNer.
 3. You should be greeted with something like this.
 ![image](https://github.com/Sirosky/Sirosky-Upscaling-Models/assets/2752448/ff298e7b-ca1a-4a3c-a239-5e0d0ffab2b5)
