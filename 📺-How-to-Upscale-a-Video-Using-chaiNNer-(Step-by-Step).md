@@ -2,11 +2,11 @@
 
 This guide is directed towards complete beginners that have never upscaled a video in their life. The objective of this guide is to keep things as simple as possible. As a result, there will be more complicated concepts and methodologies that are out of scope here.
 
-This guide only covers the use of chaiNNer for upscaling. enhancr is a great option as well. Refer to the [Picking Between chaiNNer and enhancr](https://github.com/Sirosky/Sirosky-Upscaling-Models/wiki/%F0%9F%A4%94-Picking-Between-chaiNNer-and-enhancr) page for a discussion of which to pick.
+This guide only covers the use of chaiNNer for upscaling. enhancr is a great option as well. Refer to the [Picking Between chaiNNer and enhancr](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%A4%94-Picking-Between-chaiNNer-and-enhancr) page for a discussion of which to pick.
 
 # Prerequisites
 
-A computer not from the stone ages. That being said, having a good GPU, especially a NVIDIA one, will help _substantially_ with the inference speed.
+A computer not from the stone ages. That being said, having a good GPU, especially a modern nvidia GPU, will help _substantially_ with the inference speed.
 
 # Setup
 
@@ -21,7 +21,6 @@ A computer not from the stone ages. That being said, having a good GPU, especial
 # Create a Chain
 
 1. chaiNNer has a node-based interface. While it's not too hard to get started, we already have pre-made chains (chains are  for upscaling videos so why reinvent the wheel? We'll be downloading chains created by fellow community member Kim2091. If you have a nvidia GPU, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/Pytorch/Simple%20Video%20Iterator.chn). If you have an AMD GPU or Intel GPU, download [this chain](https://github.com/Kim2091/chaiNNer-Templates/blob/main/NCNN/Simple%20Video%20Iterator.chn). To download, just hit the button on the top right.
-
 ![image](https://github.com/Sirosky/Sirosky-Upscaling-Models/assets/2752448/4fa2d595-994f-4fae-9947-86184aea1696)
 
 2. Open the chain in chaiNNer, or drag in the .chn file into chaiNNer.
@@ -35,7 +34,7 @@ A computer not from the stone ages. That being said, having a good GPU, especial
 * Selecting a good model for the source is very important. For example, if you instructed someone on how to draw a cartoon, you wouldn't give them those same instructions to draw a realistic image. 
 
 1. The vast majority of models can be found on [OpenModelDB](https://openmodeldb.info/). You can filter and sort to your heart's content. But for simplicity's sake, I'll assume you're upscaling a modern anime. To that end, download [Ani4K](https://openmodeldb.info/models/2x-Ani4K).
-2. The download should be a file with the extension .pth. If you have a nvidia GPU, you can continue to the next step. If you have an AMD GPU or Intel GPU, please refer to the [Converting the Model](https://github.com/Sirosky/Sirosky-Upscaling-Models/wiki/How-to-Upscale-a-Video-Using-chaiNNer-(Step-by-Step)#converting-the-model-for-amd-gpus-or-intel-gpus) section first.
+2. The download should be a file with the extension .pth. If you have a nvidia GPU, you can continue to the next step. If you have an AMD GPU or Intel GPU, please refer to the [Converting the Model](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%93%BA-How-to-Upscale-a-Video-Using-chaiNNer-(Step-by-Step)#converting-the-model-for-amd-gpus-or-intel-gpus) section first.
 
 # Actually Upscaling!
 
@@ -54,7 +53,7 @@ A computer not from the stone ages. That being said, having a good GPU, especial
 2. Fortunately, converting a Pytorch model to NCNN is easily done in chaiNNer, as shown below. Simply download [this chain](https://github.com/Sirosky/Sirosky-Upscaling-Models/blob/main/Chains/PTH%20to%20NCNN.chn), and drag in the .pth model for conversion.
 3.  Hit the big green button to proceed with the conversion.
 ![image](https://github.com/Sirosky/Sirosky-Upscaling-Models/assets/2752448/50f74b8d-f98c-4d6b-970b-1f25a5966e2c)
-4. Once converted, return to the [Actually Upscaling!](https://github.com/Sirosky/Sirosky-Upscaling-Models/wiki/%F0%9F%93%BA-How-to-Upscale-a-Video-Using-chaiNNer-(Step-by-Step)#actually-upscaling) section and we can get to to the fun part. :)
+4. Once converted, return to the [Actually Upscaling!](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%93%BA-How-to-Upscale-a-Video-Using-chaiNNer-(Step-by-Step)#actually-upscaling) section and we can get to to the fun part. :)
 
 
 
