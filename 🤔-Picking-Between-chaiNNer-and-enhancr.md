@@ -20,7 +20,8 @@ That being said, despite being slower, chaiNNer is still a great option because 
 | **Codecs Supported for Export** | 264, 265, VP9, FFV1 | 264, 265, VP9, FFV1, **AV1**, **ProRes** | 264, 265, VP9, FFV1, **AV1**, **ProRes** |
 | **UI Style** | Node-based | Tab-based (should be familiar to most people) | Tab-based (should be familiar to most people) |
 
-\* It should be noted that the vast majority of the public models are trained on ESRGAN and Compact anyway. The architectures not supported by enhancr are newer / more novel archs that aren't widely trained on at this time.&nbsp;
-** chaiNNer supports these architectures via ONNX runtime, though ONNX is typically slower.
+\* It should be noted that the vast majority of the public models are trained on ESRGAN and Compact anyway. The architectures not supported by enhancr are newer / more novel archs that aren't widely trained on at this time.
+
+\** chaiNNer supports these architectures via ONNX runtime, though ONNX is typically slower.
 
 &nbsp;
