@@ -98,7 +98,7 @@ You should generally be following the default settings in the config, but in the
 
 - I recommend keeping `use_amp`, `bfloat16` and `compile` off. You can experiment with AMP and bfloat16 later, but they can be unstable with some systems/configs.
 - The default `gt_size` and `batch_size` in the config is a perfectly reasonably value. But if you have the VRAM and system resources, turning them up can greatly help with your model quality (though it'll slow things down too). `gt_size` must be in multiples of 64 I believe.
-- You should make sure to use a pretrain. Pretrains for compact can be found [here](https://mega.nz/file/Bc0SmIyK#ThTyculaFvrLGMIY8FicUUWBem8O_ZF8LgpPXCn7aVQ). Pretrains serve as a starting point to your training, and will speed up the process substantially. Make sure to pick just the normal Compact version for your scale (don't pick UltraCompact for example). Without a pretrain, you also won't be able to combine your model with other Compact models that have compatible pretrains (aka interpolation).
+- You should make sure to use a pretrain. Pretrains for compact can be found [here](https://mega.nz/file/Bc0SmIyK#ThTyculaFvrLGMIY8FicUUWBem8O_ZF8LgpPXCn7aVQ). Pretrains serve as a starting point to your training, and will speed up the process substantially. Make sure to pick just the normal Compact version for your scale (don't pick UltraCompact for example). Without a pretrain, you also won't be able to combine your model with other Compact models that have compatible pretrains (aka interpolation). And for clarification, pretrains are very much just a starting point for your model to help accelerate training, and has limited influence on the actual results. The dataset still remains the most significant factor in your model's output.
 - Make sure to uncomment and fill out the validation dataset information if you have a validation dataset.
 - Don't worry about anything under the `train` section of the config-- the default settings are optimal. Some more advanced users may want to tweak loss values for specific purposes, but the returns are dubious and likely minimal.
 
@@ -107,7 +107,7 @@ Tensorboard provides a fancy interface with graphs to track your model training.
 
 1. Make sure `use_tb_logger` is set to `true` in your config-- it should be the default.
 2. Install tensorboard via `pip install tensorboard`.
-3. After you start training, or have trained a model, you can launch tensorboard via `run tensorboard --logdir NEOSRPATH\\neosr\\experiments\\tb\_logger\\MODELNAME`.
+3. After you start training, or have trained a model, you can launch tensorboard via `run tensorboard --logdir NEOSRPATH\neosr\experiments\tb_logger\MODELNAME`.
 4. By default, you should be able to access it [http://localhost:6006/](http://localhost:6006/) via your browser.
 
 # Start Training!
