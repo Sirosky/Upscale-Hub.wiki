@@ -15,7 +15,7 @@ That being said, despite being slower, chaiNNer is still a great option because 
 | **Video Interpolation** | ❌   | ✅   | ✅   |
 | **Video Inference Speed** | 🔥 (via Pytorch) | 🔥🔥🔥 (via DirectML or NCNN) | 🔥🔥🔥🔥🔥 (via tensorrt) |
 | **Inference Frameworks Supported** | Pytorch, ONNX, NCNN | ONNX, NCNN, **DirectML** | Pytorch, NCNN, **DirectML**, **tensorrt** |
-| **Notable Architectures NOT Supported\*** | DITN, **CUGAN/Shuffle Cugan**/*/* | DITN, **DAT**, **OmniSR**, **SRFormer**, **SwinIR** (partial support) | DITN, **DAT**, **OmniSR**, **SRFormer**, **SwinIR** (partial support) |
+| **Notable Architectures NOT Supported\*** | DITN, **CUGAN/Shuffle Cugan**\*\* | DITN, **DAT**, **OmniSR**, **SRFormer**, **SwinIR** (partial support) | DITN, **DAT**, **OmniSR**, **SRFormer**, **SwinIR** (partial support) |
 | **Output Containers** | mkv, mp4, mov, **avi**, image sequence | mkv, mp4, **webm**, mov, image sequence | mkv, mp4, **webm**, mov, image sequence |
 | **Codecs Supported for Export** | 264, 265, VP9, FFV1 | 264, 265, VP9, FFV1, **AV1**, **ProRes** | 264, 265, VP9, FFV1, **AV1**, **ProRes** |
 | **UI Style** | Node-based | Tab-based (should be familiar to most people) | Tab-based (should be familiar to most people) |
