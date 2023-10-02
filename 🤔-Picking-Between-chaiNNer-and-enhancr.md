@@ -13,7 +13,7 @@ That being said, despite being slower, chaiNNer is still a great option because 
 | **Upscale Videos** | ✅   | ✅   | ✅   |
 | **Upscale Images/Image Sequences** | ✅   | ❌   | ❌   |
 | **Video Interpolation** | ❌   | ✅   | ✅   |
-| **Video Inference Speed** | 🔥 (via Pytorch) | 🔥🔥🔥 (via DirectML) | 🔥🔥🔥🔥🔥 (via tensorrt) |
+| **Video Inference Speed** | 🔥 (via Pytorch) | 🔥🔥🔥 (via DirectML or NCNN) | 🔥🔥🔥🔥🔥 (via tensorrt) |
 | **Inference Frameworks Supported** | Pytorch, ONNX, NCNN | ONNX, NCNN, **DirectML** | Pytorch, NCNN, **DirectML**, **tensorrt** |
 | **Notable Architectures NOT Supported\*** | DITN, **CUGAN/Shuffle Cugan** | DITN, **DAT**, **OmniSR**, **SRFormer**, **SwinIR** (partial support) | DITN, **DAT**, **OmniSR**, **SRFormer**, **SwinIR** (partial support) |
 | **Output Containers** | mkv, mp4, mov, **avi**, image sequence | mkv, mp4, **webm**, mov, image sequence | mkv, mp4, **webm**, mov, image sequence |
