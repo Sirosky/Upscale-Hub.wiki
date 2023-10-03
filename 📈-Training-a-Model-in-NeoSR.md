@@ -43,7 +43,7 @@ _An example of image warping which will confuse the model._
 - Confirm that the images are aligned properly-- when dropped into something like [Simple Image Compare](https://github.com/Sirosky/Simple-Image-Compare) or your image comparison software of choice, the LR should scale to "fit" exactly into the HR.
 
 https://github.com/Sirosky/Upscale-Hub/assets/2752448/7ed546a0-2104-421d-9954-cb585c0570c8
-&nbsp
+
 _Confirming that a LR and HR image pair are perfectly aligned in Simple Image Compare._
 
 - Congratulations, you now have your first image pair dataset! (Though you might want to collect more from other sources).
