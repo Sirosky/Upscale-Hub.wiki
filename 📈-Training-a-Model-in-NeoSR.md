@@ -37,11 +37,11 @@ That being said, real image pairs can often be difficult to work with. Here are 
 - Align the pairs. After extracting the matching frames, the images generally won't be aligned properly. The HR likely won't be exactly 2x or 4x the size of the LR, and there may be warping which causes the pair to become misaligned, despite being the same frame. [ImgAlign](https://github.com/sonic41592/ImgAlign) comes to the rescue-- it helps resize and warp the images as necessary to make sure the pairs are aligned properly.
 
 https://github.com/Sirosky/Upscale-Hub/assets/2752448/f8106761-78ba-41ea-86d9-cc4c38a8219a
-
+&nbsp
 _An example of image warping which will confuse the model._
 
 - Confirm that the images are aligned properly-- when dropped into something like [Simple Image Compare](https://github.com/Sirosky/Simple-Image-Compare) or your image comparison software of choice, the LR should scale to "fit" exactly into the HR.
-
+&nbsp
 https://github.com/Sirosky/Upscale-Hub/assets/2752448/7ed546a0-2104-421d-9954-cb585c0570c8
 
 _Confirming that a LR and HR image pair are perfectly aligned in Simple Image Compare._
