@@ -35,7 +35,18 @@ That being said, real image pairs can often be difficult to work with. Here are 
 - Find the LR and HR. This might be a VHS and a BD release for example.
 - Extract matching frames from the LR and HR. The frames must match as closely as possible, which can present a significant challenge. I created [Image Pearer](https://github.com/Sirosky/Image-Pearer) to semi-automate the process, but this is still a labor-intensive feat that requires time, dedication and patience.
 - Align the pairs. After extracting the matching frames, the images generally won't be aligned properly. The HR likely won't be exactly 2x or 4x the size of the LR, and there may be warping which causes the pair to become misaligned, despite being the same frame. [ImgAlign](https://github.com/sonic41592/ImgAlign) comes to the rescue-- it helps resize and warp the images as necessary to make sure the pairs are aligned properly.
+
+https://github.com/Sirosky/Upscale-Hub/assets/2752448/f8106761-78ba-41ea-86d9-cc4c38a8219a
+_An example of image warping which will confuse the model._
+
+
 - Confirm that the images are aligned properly-- when dropped into something like [Simple Image Compare](https://github.com/Sirosky/Simple-Image-Compare) or your image comparison software of choice, the LR should scale to "fit" exactly into the HR.
+
+
+https://github.com/Sirosky/Upscale-Hub/assets/2752448/7ed546a0-2104-421d-9954-cb585c0570c8
+_Confirming that a LR and HR image pair are perfectly aligned in Simple Image Compare._
+
+
 - Congratulations, you now have your first image pair dataset! (Though you might want to collect more from other sources).
 
 So yes, real image pairs can be a real pain to collect. But they often pay massive dividends being "natural" representations of the differences between a low-res and a high-res source. But if this section seemed unpalatable, fortunately, there are two other methods of creating paired datasets which would likely be much easier.
