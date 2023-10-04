@@ -28,9 +28,9 @@ Image pair datasets can be built in three different ways. Note that these method
 
 ### Real Image Pairs
 
-Real image pairs are typically composed of a LR from an old source, such as VHS or DVD, and a HR from a new source, such as Bluray or a WEB release. Real image pairs have the advantage of being the most realistic representation of the differences between a low resolution source and a modern release. Models created on purely real image pairs can look more "natural" without the oversmoothing of details and artificial sharpness which may be present in models trained on poorly prepared synthetic datasets (more on this later).
+Real image pairs are typically composed of a LR from an old source, such as VHS or DVD, and a HR from a new source, such as Bluray or a WEB release. Real image pairs have the advantage of being the most realistic representation of the differences between a low resolution source and a modern release. Models created on purely real image pairs can look more "natural" without the oversmoothing of details and artificial sharpness which may be present in models trained on poorly prepared synthetic datasets (more on this later). It should be noted that a potential downside of using _only_ real image pairs without enough source variety can lead to the model "overfitting" for to the dataset. It's important to introduce variety if you want your model to generalize well across different sources-- whether through synthetic image pairs (as discussed later) or having a good variety.
 
-That being said, real image pairs can often be difficult to work with. Here are the typical steps one might take to create a real image pair dataset:
+In addition, real image pairs can often be difficult to work with. Here are the typical steps one might take to create a real image pair dataset:
 
 - Find the LR and HR. This might be a VHS and a BD release for example.
 - Extract matching frames from the LR and HR. The frames must match as closely as possible, which can present a significant challenge. I created [Image Pearer](https://github.com/Sirosky/Image-Pearer) to semi-automate the process, but this is still a labor-intensive feat that requires time, dedication and patience.
@@ -74,15 +74,21 @@ As mentioned earlier, you might often want to mix and match a combination of the
 
 ## OTF
 
-I'll only discuss OTF briefly, as I don't use OTF much myself. Unlike image pairs, OTF datasets... well, do not have pairs. They're a collection of images which get degraded in realtime (typically through the REAL-ESRGAN degradation pipeline) while training. This extends the training time, but can produce good results. That being said, OTF is really only suited for models focusing on real-life sources. If you're training an anime or a cartoon model, stick with image pairs. Anime and cartoons have their own specific considerations which OTF does not address. I will say that a pitfall I see in OTF models is the over-aggressive use of degradation. OTF generates very strong degradations, which models often can't handle properly without massive detail loss. Like with manually generated synthetic LRs, strike a balance!
+I'll only discuss OTF briefly, as I don't use OTF much myself. Unlike image pairs, OTF datasets... well, do not have pairs. They're a collection of images which get degraded in realtime (typically through the REAL-ESRGAN degradation pipeline) while training. This extends the training time, but can produce good results. That being said, OTF is really only suited for models focusing on real-life sources. If you're training an anime or a cartoon model, stick with image pairs. Anime and cartoons have their own specific considerations which OTF does not address. I will say that a pitfall I see in OTF models is the over-aggressive use of degradation. If not carefully tuned, OTF generates very strong degradations, which models often can't handle properly without massive detail loss. Like with manually generated synthetic LRs, experiment to see what works, and strike a balance!
 
 ## Validation Dataset \[Recommended\]
 
-A validation dataset is not required, but it's still highly recommended. It will likely be your primary means of confirming your mode's progress. A validation dataset is essentially a dataset consisting of image pairs (I'd recommend no more than 8-10 pairs). At preset points during training, the training platform will generate images using the model's current state, and compare them to the HRs from the validation dataset using PSNR and SSIM. So essentially, the validation datasets represents the ideal of what your model should achieve.
+A validation dataset is not required, but it's still highly recommended. It will likely be your primary means of confirming your mode's progress. A validation dataset is essentially a dataset consisting of either single images or image pairs (I'd recommend no more than 8-10 images or pairs). At preset points during training, the training platform will generate images using the model's current state, and if using image pairs and you turn on the relevant settings in the config, compare them to the HRs from the validation dataset using PSNR and SSIM. Image pair validation datasets essentially represent the ideal of what your model should achieve, and the images generated during the validation process help you determine how close you are to that ideal.
 
-As for what to include, for starters, you can include just images from your dataset if you have truly nothing else. But ideally, you'll want the validation dataset to be truly representative of the sources the model is intended for. Going one step further, you can even have individual pairs in your validation dataset represent the model's ability in different areas. For example, you can have one pair with large numbers of high frequency details serve to judge your model's detail retention ability. Or you could have a heavily degraded image pair serve to judge your model's anti-compression abilities.
+As for what to include, for starters, you can include just images from your dataset if you have truly nothing else. But ideally, you'll want the validation dataset to be truly representative of the sources the model is intended for. Going one step further, you can even have individual images/pairs in your validation dataset represent the model's ability in different areas. For example, you can have one image or pair with large numbers of high frequency details serve to judge your model's detail retention ability. Or you could have a heavily degraded image or pair serve to judge your model's anti-compression abilities.
 
-A very well-tuned validation dataset *and* a good model should generate PSNR values of 38 or higher when the model is doing well. In general, the higher the better, though I rarely see PSNR values above 45. I personally don't pay much attention to the SSIM metric, as I find PSNR to be more accurate.
+### PSNR and SSIM
+
+For anime and cartoons, a very well-tuned validation dataset *and* a good model should generate PSNR values of 38 or higher when the model is doing well. In general, the higher the better, though I rarely see PSNR values above 45. I personally don't pay much attention to the SSIM metric, as I find PSNR to be more accurate.
+
+For models trained on real-life media such as TV shows and movies, PSNR and SSIM become much less useful. For example, a model retaining grain, which can be very much desireable, might throw off PSNR and SSIM.
+
+Ultimately, while the validation values can be helpful tools, I _strongly_ recommend validating the results visually. There's no substitute for the Mark 1 eyeball! More on this later when we actually get a model trained up. :)
 
 ## Other Dataset Considerations
 
@@ -193,7 +199,7 @@ Now, all there's left to do is to monitor the progress of your model. Ideally, y
 	 # ssim: 0.9978	Best: 0.9979 @ 5000 iter
 ```
 
-As I mentioned, I typically only pay attention to the PSNR value as I find it to be the most accurate. Here, you can see a PSNR value of over 45, which is extremely high. The SSIM value is also in agreement, at .9978 (out of 100). So this model is in very good shape. But what's this? Why is our current PNSR value (on the left, 45.6487) lower than the Best value of 45.9801 at 5,000 iterations? This may indicate that the model actually peaked at 5,000 iterations. But to know for sure, you'll have to check with the Mark 1 eyeball. 
+As I mentioned, I typically only pay attention to the PSNR value as I find it to be the most accurate. Here, you can see a PSNR value of over 45, which is extremely high. The SSIM value is also in agreement, at .9978 (out of 100). So this model is in very good shape. But what's this? Why is our current PNSR value (on the left, 45.6487) lower than the Best value of 45.9801 at 5,000 iterations? This _may_ indicate that the model actually peaked at 5,000 iterations. As mentioned before, it's time to bring out the big guns: the Mark 1 eyeball. Never just look at the value and take it at face value!
 
 You can find the model's generated validation images under `neosr`>`experiments`>folder with your model name>`visualization`. Here, you'll see images generated from your validation dataset's LRs. You will then want to compare the generated images between themselves, and also with the validation dataset's HRs. With a visual check, you can determine whether the model is still training, stagnating or has gone FUBAR.
 
@@ -201,7 +207,9 @@ https://github.com/Sirosky/Upscale-Hub/assets/2752448/04fea05e-5d22-499c-aae2-98
 
 _An example of training instability-- these validation images were 5000 iterations apart. Ideally, these artifacts will go away with continued training._
 
-If after several validation checks your model's validation scores slip or remain stagnant, it's a likely indication that your model is done training. I typically complete Compact models at less than 40K iterations. Some even complete at 5K or 10K iterations, if I have a very on-point pretrain. Once you determine your model is complete, you can find it in the `models` folder next to the `visualization` folder. The file with `_g` is the actual model-- the `_d` is a discriminator used in the training process. You don't need it for inference purposes, but it's necessary if you ever want to resume training the same model.
+If after several validation checks your model's validation scores slip or remain stagnant, it's a likely indication that your model is done training. At the risk of sounding like a broken record, please do confirm visually as well.I typically complete Compact models at less than 40K iterations. Some even complete at 5K or 10K iterations, if I use a very on-point pretrain.
+
+Once you determine your model is complete, you can find it in the `models` folder next to the `visualization` folder. The file with `_g` is the actual model-- the `_d` is a discriminator used in the training process. You don't need it for inference purposes, but it's necessary if you ever want to resume training the same model.
 
 With that, congratulations on your trained model!
 
@@ -210,3 +218,8 @@ With that, congratulations on your trained model!
 If you've made it this far, congratulations on your first trained model. Model training has quite a steep learning curve, but I hope this guide made it a bit easier to decrypt the process. With that being said, if you do decide to continue training models, consider checking out my (much shorter) writeup on [Model Training Principles](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%93%9A-Model-Training-Principles). While much of it is anime-focused, there is still plenty applicable to models dedicated to real-life sources and others. Obviously, some of this will be up to subjective taste, but hopefully it'll provide a sense of what to look for as you prepare datasets and train your own models. Good luck, may the neural network gambling parlor be ever in your favor!
 
 Feel free to contact me on Discord (sirosky), or join the [Enhance Everything](https://discord.com/channels/547949405949657098/549506277022236672/549506356357496843) Discord server, which contains additional resources for trainers.
+
+-------
+
+* A big thank you for [muslll](https://github.com/muslll) for actually creating neosr, without which this guide would not exist, and validating the guide via Mark 1 eyeball.
+* Credits to zarxrax, who wrote the incredibly helpful guide [Training a Compact model in Real-ESRGAN](https://docs.google.com/document/d/1aVrdBuO5ntpaWVvb1peOEZrcZ589VzDbNtLYUHkrPMQ/edit?usp=sharing), which started my model training addiction. In addition, this guide is very much inspired by his guide!
