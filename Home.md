@@ -8,3 +8,4 @@ Welcome to the Upscale Hub wiki. A hopefully helpful resource for those interest
 ## Model Training
 - [Training a Model in neosr](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%93%88-Training-a-Model-in-NeoSR)
 - [Model Training Principles](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%93%9A-Model-Training-Principles)
+- [Additional Training Resources](https://github.com/Kim2091/training-info) by Kim2091
