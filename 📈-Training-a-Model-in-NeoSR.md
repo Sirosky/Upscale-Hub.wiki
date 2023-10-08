@@ -131,7 +131,7 @@ Tensorboard provides a fancy interface with graphs to track your model training.
 
 1. Make sure `use_tb_logger` is set to `true` in your config-- it should be the default.
 2. Install tensorboard via `pip install tensorboard`.
-3. After you start training, or have trained a model, you can launch tensorboard via `run tensorboard --logdir NEOSRPATH\neosr\experiments\tb_logger\MODELNAME`. If it's working, you should see something like the below.
+3. After you start training, or have trained a model, you can launch tensorboard via `tensorboard --logdir NEOSRPATH\neosr\experiments\tb_logger\MODELNAME`. If it's working, you should see something like the below.
 ```
 Serving TensorBoard on localhost; to expose to the network, use a proxy or pass --bind_all
 TensorBoard 2.14.0 at http://localhost:6006/ (Press CTRL+C to quit)
