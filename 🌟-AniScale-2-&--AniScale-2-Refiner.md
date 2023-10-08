@@ -1,6 +1,9 @@
 # Introduction
 
-_AniScale 2 is a versatile anbd faithful anime model trained for use on a variety of post ~2000 sources. As the name suggests, this is the successor to the original AniScale, and a substantial upgrade in nearly every respect. Superb blur and depth of field handling, thorough WEB and DVD compression repair, and pleasing line art refinement are the hallmarks of AniScale 2._
+_AniScale 2 is a versatile and faithful anime model trained for use on a variety of post ~2000 sources. As the name suggests, this is the successor to the original AniScale, and a substantial upgrade in nearly every respect. Superb blur and depth of field handling, thorough WEB and DVD compression repair, and pleasing line art refinement are the hallmarks of AniScale 2._
+
+- General Comparisons: https://imgsli.com/MjEyMjQw/0/1
+- Depth of Field/Blur Comparisons: https://imgsli.com/MjEyMjQ1/5/4 (including vs. my favorite model punching bag)
 
 # AniScale 2 Variants
 
