@@ -23,8 +23,7 @@ AniScale Refiner is an optional add-on model which can be used if AniScale 2's o
 
 Thus, Refiner is as the name suggests-- a lightweight model that helps with touch-up of AniScale 2's output. Note that the sharpening effect will unavoidably impact shallower blur / DOF effects. Still, it remains a helpful tool to increase the versatility of the base model.
 
-**Specific Credits and Acknowledgements**
-
+# Specific Credits and Acknowledgements
 
 * esrgan for creating neosr, on which these models are trained, and his extensive testing of the optimizers, losses, archs, etc.
 * the_database for letting me bounce my dumb ideas off him, and assistance with blur/lineart handling.
