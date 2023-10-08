@@ -13,3 +13,10 @@ Currently, the following variants of AniScale 2 exist:
 
 # AniScale Refiner
 
+AniScale Refiner is an optional add-on model which can be used if AniScale 2's output isn't sharp enough, and also serves the following two purposes:
+
+* When run _before_ AniScale 2, it'll fix help fix line art that AniScale 2 doesn't do enough work on.
+* When run _after_ AniScale 2, it'll apply apply line thinning, though this effect will likely be lessened on newer sources.
+
+Thus, Refiner is as the name suggests-- a lightweight model that helps with touch-up of AniScale 2's output. Note that the sharpening effect will unavoidably impact shallower blur / DOF effects.
+
