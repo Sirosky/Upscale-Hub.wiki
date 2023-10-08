@@ -25,7 +25,7 @@ Thus, Refiner is as the name suggests-- a lightweight model that helps with touc
 
 # Specific Credits and Acknowledgements
 
-* esrgan for creating neosr, on which these models are trained, and his extensive testing of the optimizers, losses, archs, etc.
+* muslll for creating neosr, on which these models are trained, and his extensive testing of the optimizers, losses, archs, etc.
 * the_database for letting me bounce my dumb ideas off him, and assistance with blur/lineart handling.
 * .kuronoe. for listening to my daily griping about OmniSR and helping me review the output of the countless release candidates.
 
