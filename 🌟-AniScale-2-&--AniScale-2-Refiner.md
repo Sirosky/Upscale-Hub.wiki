@@ -7,11 +7,11 @@ _AniScale 2 is a versatile and faithful anime model trained for use on a variety
 
 # AniScale 2 Variants
 
-AniScale 2 is trained first and foremost as an OmniSR model, but it is also intended to be a platform to explore multiple SISR archs. While I consider the OmniSR variant to the best starting point, the Compact variant can certainly have superior output on certain sources.
+AniScale 2 is trained first and foremost as an OmniSR model, but it is also intended to be a platform to explore multiple SISR archs. 
 
 Currently, the following variants of AniScale 2 exist:
 
-- **OmniSR** \[best overall\]: I consider this the best overall AniScale 2 variant. While nowhere near as fast as Compact, it is a good balance of speed and quality. It is the king of all tested archs in terms of blur/DOF handling, and one of the best in terms of detail retention. If you don't know which version to start with, pick OmniSR!
+- **OmniSR** \[👑 best overall\]: I consider this the best overall AniScale 2 variant. While nowhere near as fast as Compact, it is a good balance of speed and quality. It is the king of all tested archs in terms of blur/DOF handling, and one of the best in terms of detail retention. If you don't know which version to start with, pick OmniSR!
 - **Compact** \[speeeeed, tensorrt\]: Unsurprisingly, the Compact variant is incredibly fast, and even faster when using tensorrt for inference. It seems to do a better job of fixing certain issues with line art compared to the OmniSR variant. While it suffers in the detail retention department compared to its bigger brother, the detail retention is still more than adequate.
 - **ESRGAN** \[tensorrt\]: The *other* variant of the model that has tensorrt support. If you need tensorrt support, but prefer something with greater detail retention, then the ESRGAN version is your friend. Note that the ESRGAN architecture as a whole struggles a bit with blur handling. AniScale2's ESRGAN model shouldn't have any serious issues there, but it's worth noting given that ESRGAN is after all an older architecture.
 - **ESRGAN Lite** \[balance of speed and quality, no tensorrt\]: For the uninitiated, ESRGAN Lite is just the ESRGAN architecture with certain parameters halved. There might be a slight hit to quality, but the results are still very close to a full-sized ESRGAN model while being significantly faster (nearly as fast as Compact) without tensorrt. However, I haven't seen anything that supports tensorrt inference of ESRGAN Lite, which seems like a massively missed opportunity.
