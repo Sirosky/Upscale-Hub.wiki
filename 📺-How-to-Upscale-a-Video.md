@@ -6,7 +6,6 @@ This guide is a beginner's introduction on video upscaling, and will focus on th
 
 1.  Install [AnimeJaNaiConverterGui](https://github.com/the-database/AnimeJaNaiConverterGui/releases/tag/0.0.6), which is a free and open source app for upscaling and interpolating videos. Follow the link and download the latest release (either portable and installer).
 2.  Launch the app and you will see the following, which is hopefully self-explanatory:
-
 &nbsp;
 
 ![AnimeJaNaiConverterGui_ncValIVGht](https://github.com/Sirosky/Upscale-Hub/assets/2752448/869fd457-0bf4-4d62-b84b-6074d00377fd)
