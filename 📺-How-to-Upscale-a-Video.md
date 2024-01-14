@@ -1,6 +1,6 @@
 # Introduction
 
-This guide is a beginner's introduction on video upscaling, and will focus on the easiest way to get started with video upscaling. This assumes that you already have a model picked out already, and a video you would like to upscale. If you need help downloading or locating a model, [check out this guide](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%A4%B7-How-to-Pick-a-Model).
+This guide is a beginner's introduction on video upscaling, and will focus on the easiest way to get started with video upscaling. This assumes that you already have a model picked out already, and a video you would like to upscale. If you need help downloading or picking a model, [check out this guide](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%A4%B7-How-to-Pick-a-Model).
 
 # Instructions
 
