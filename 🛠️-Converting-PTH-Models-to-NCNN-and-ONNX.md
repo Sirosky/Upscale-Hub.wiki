@@ -4,16 +4,19 @@ This guide covers the conversion of PTH models to ONNX or NCNN. For the uninitia
 
 NCNN and ONNX are commonly used as part of inferencing / upscaling process, with NCNN typically being used by those with AMD GPUs, while ONNX can be used by both AMD and NVIDIA GPUs. In particular, ONNX is very common used for TensorRT inference on NVIDIA GPUs, which provides a significant boost to inference speed.
 
+# Prerequisites
+
+-  This guide assumes that you have chaiNNer installed-- if not, you can follow [the guide here](https://github.com/Sirosky/Upscale-Hub/wiki/%E2%9A%99%EF%B8%8F-chaiNNer-Quickstart-Guide).
+
 # Instructions
 
-1.  Make sure you have chaiNNer installed-- if not, you can follow [the guide here](https://github.com/Sirosky/Upscale-Hub/wiki/%E2%9A%99%EF%B8%8F-chaiNNer-Quickstart-Guide).
-2.  For converting into ONNX, [download the chain here](https://github.com/Sirosky/Upscale-Hub/blob/main/Chains/PTH%20to%20ONNX.chn). For converting to NCNN, [download the chain here](https://github.com/Sirosky/Upscale-Hub/blob/main/Chains/PTH%20to%20NCNN.chn). Make sure to hit the "Download raw file" button as seen below.
+1.  For converting into ONNX, [download the chain here](https://github.com/Sirosky/Upscale-Hub/blob/main/Chains/PTH%20to%20ONNX.chn). For converting to NCNN, [download the chain here](https://github.com/Sirosky/Upscale-Hub/blob/main/Chains/PTH%20to%20NCNN.chn). Make sure to hit the "Download raw file" button as seen below.
 
 ![firefox_Mxue818bTA](https://github.com/Sirosky/Upscale-Hub/assets/2752448/3b92202c-6c80-4928-ac47-573719190e9a)
 
-3. Launch chaiNNer, and drag the downloaded .chn file into chaiNNer. Below is an example of what the PTH to ONNX chain looks like. 
+2. Launch chaiNNer, and drag the downloaded .chn file into chaiNNer. Below is an example of what the PTH to ONNX chain looks like. 
 
 ![chaiNNer_TeAOpj7QZt](https://github.com/Sirosky/Upscale-Hub/assets/2752448/99ea685a-1673-4955-a795-ef9d17b3d9f0)
 
-4. Under the "Load Model" node, select the model you would like to convert. Everything else can be left on default unless you know what you're doing.
-5. Hit run, and done!
+3. Under the "Load Model" node, select the model you would like to convert. Everything else can be left on default unless you know what you're doing.
+4. Hit the run button, and done!
