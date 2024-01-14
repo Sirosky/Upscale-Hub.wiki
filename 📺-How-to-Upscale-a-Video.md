@@ -13,6 +13,6 @@ This guide is a beginner's introduction on video upscaling, and will focus on th
 
 1.  Select the video you would like to upscale.
 2.  Select where you want the video to be outputted to.
-3.  Load the ONNX file.
+3.  Load the ONNX file. If the model you downloaded is in PTH format, simply follow [the PTH to ONNX conversion guide](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%9B%A0%EF%B8%8F-Converting-PTH-Models-to-NCNN-and-ONNX).
 4.  Select the backend. For recent NVIDIA GPUs, you want to select TensorRT. Everything else (older NVIDIA GPUs or AMD GPUs), try DirectML first. TensorRT is extremely fast, but limited to fairly new NVIDIA GPUs. I don't know what the exact cutoff is, but 2000s, 3000s and 4000 GPUs definitely support TensorRT.
 5.  Click upscale, and the process should begin. Note that for TensorRT, JaNai GUI will build an **engine** file first. This engine file is GPU-specific (i.e., you can't just build one and share it with a friend), and make take up to 20-3 minutes depending on your specifications and the size of the model. However, this process only happens once for the model-- once you've built an engine for a model, you won't need to do it again the next time you use the model.
