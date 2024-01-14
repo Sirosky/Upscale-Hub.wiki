@@ -2,6 +2,8 @@
 
 This guide is a beginner's introduction on video upscaling, and will focus on the easiest way to get started with video upscaling. This assumes that you already have a model picked out already, and a video you would like to upscale. If you need help downloading or picking a model, [check out this guide](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%A4%B7-How-to-Pick-a-Model).
 
+Note that while chaiNNer and enhancr both have video upscaling capabilities, we are using JaNaiGUI here because it is significantly faster than chaiNNer at videos and free (whereas enhancr is freemium). This makes it the best option for video upscaling if you need a user interface.
+
 # Instructions
 
 1.  Install [AnimeJaNaiConverterGui](https://github.com/the-database/AnimeJaNaiConverterGui/releases/tag/0.0.6), which is a free and open source app for upscaling and interpolating videos. Follow the link and download the latest release (either portable and installer).
