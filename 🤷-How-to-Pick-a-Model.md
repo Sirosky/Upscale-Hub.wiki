@@ -2,7 +2,7 @@
 
 This guide covers how to pick an upscaling model suitable the source you are working on. A common thing I see for those that are just learning how to upscale is that they just download ESRGAN and call it a day. There's nothing necessarily wrong with it, but using a model that is unsuited for the source can result in undesireable issues. Models are best used on sources they are trained to handle.
 
-This guide goes a bit more in-depth than might be necessary, so it's on the TL;DR side. Feel free to just pop by the Discord and ask, and the community can also recommend models that suit your project.
+**This guide goes a bit more in-depth than might be necessary**, so it's on the TL;DR side. Feel free to just pop by the Discord and ask, and the community can also recommend models that suit your project.
 
 # Prerequisites
 
