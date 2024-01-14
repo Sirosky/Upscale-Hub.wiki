@@ -1,6 +1,6 @@
 # Introduction
 
-ChaiNNer is the swiss army knife utility of super resolution and image processing workflows. Regardless of whether you plan to actually use ChaiNNer to upscale, it is a versatile tool
+chaiNNer is the swiss army knife utility of super resolution and image processing workflows. Regardless of whether you plan to actually use chaiNNer to upscale, it is a versatile tool
 
 # Instructions
 
