@@ -9,7 +9,7 @@ This guide covers how to upscale an image or bulk images-- whether it be Stable 
 
 # General Instructions
 
-- We will be utilizing the pre-made templates which fellow community member Kim created. First, visit the [templates page] (https://github.com/Kim2091/chaiNNer-Templates/tree/main).
+- We will be utilizing the pre-made templates which fellow community member Kim created. First, visit the [templates page](https://github.com/Kim2091/chaiNNer-Templates/tree/main).
 - The repo is organized into NCNN, ONNX and Pytorch. If you are using a **NVIDIA** GPU, you will be using the Pytorch chains. If you are using an **AMD or Intel** GPU, you will be using the NCNN chains.
 
 ![firefox_byrgX51X6q](https://github.com/Sirosky/Upscale-Hub/assets/2752448/ad425af0-979f-452d-9e7f-31a435e9b9b2)
