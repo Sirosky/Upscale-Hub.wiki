@@ -27,7 +27,6 @@ Upon hitting the Advanced Tag Selector, your screen explodes with options! But f
 Without going into the weeds, architectures are essentially the framework of the model. To use an analogy, if super resolution models are considered all "dogs", architectures are "dog breeds" and models are "individual dogs". A golden retriever is going to look and perhaps even behave differently from a chihuahua. Similarly, each architecture has its own quirks and differences. But perhaps the easiest way to categorize architecture is by their inference speed. For example, you might not want to use an extremely slow arch for videos, whereas if you're just upscaling single images, speed is less of a concern.
 
 Currently (based on my subjective opinion), the community's favored architectures are as follows:
-
 <br>**Lightweight Archs** (fastest speed, nearly exclusively used on videos): Compact, SPAN
 <br>**Medium Archs** (balanced and flexible): OmniSR, ESRGAN (though very dated)
 <br>**Heavyweight Archs** (slow or very slow, primarily for images): DAT, SwinIR, SRFormer, HAT
