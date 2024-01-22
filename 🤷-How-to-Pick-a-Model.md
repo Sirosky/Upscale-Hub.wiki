@@ -29,9 +29,9 @@ Without going into the weeds, architectures are essentially the framework of the
 Currently (based on my subjective opinion), the community's favored architectures are as follows:
 
 **Lightweight Archs** (fastest speed, nearly exclusively used on videos): Compact, SPAN
-
+&nbsp
 **Medium Archs** (balanced and flexible): OmniSR, ESRGAN (though very dated)
-
+&nbsp
 **Heavyweight Archs** (slow or very slow, primarily for images): DAT, SwinIR, SRFormer, HAT
 
 - **Scale**: This is how much a model will resize an image. 1x is no resize, and is mostly used on models that address a specific issue (such as color bleed in video). 2x is commonly used for video-focused models, and doubles the resolution of the image. 4x is used in both video and single-image models, and will multiply the resolution by 4x.
