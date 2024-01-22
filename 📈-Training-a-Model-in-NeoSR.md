@@ -2,6 +2,8 @@
 
 So you've upscaled a few videos, but maybe you have a specific source in mind that you would like to work on or maybe you just want to try your hand at training your own neural network model. Well, it has never been easier. This guide will assume that you have a nvidia GPU (mandatory, and preferably 8GB+ VRAM) and that you're on a recent Windows OS.
 
+We will be using [neosr](https://github.com/muslll/neosr), which is the overall best option for training superresolution models in 2024.
+
 # Prerequisites
 
 Make sure you download each of the following, or have them installed on your system already. The installation of each of these should be just a matter of selecting your system specifications, downloading the installer and running the installer.
