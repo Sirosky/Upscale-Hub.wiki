@@ -21,7 +21,7 @@ A variety of SISR architectures are represented in the AniSD suite. Below is an 
 
 - **AniSD**: The lightweight options are Compact and SPAN. The heavyweight option is SwinIR. 
 - **AniSD AC**: The lightweight options are Compact and SPAN. The heavyweight options are SwinIR and CRAFT.
-- **AniSD DC**: There are no lightweight options. The heavyweight options are DAT2 and CRAFT.
+- **AniSD DC**: The lightweight option is SPAN. The heavyweight options are DAT2 and CRAFT.
 - **AniSD PS**: Only Compact is available.
 - **AniSD DB**: Only SPAN is available.
 
