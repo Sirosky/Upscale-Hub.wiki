@@ -1,3 +1,9 @@
+# ⏩ Quickstart / TL;DR
+
+I recommend **2x_AniSD_G6i1_SPAN_215K** and **2x_AniSD_AC_G6i2b_SPAN_190K** as your general-purpose starting points. If you need something, heavier, try **2x_AniSD_AC_G6i2b_SwinIR_117500** (especially if you have access to TensorRT). I consider SwinIR to be better than CRAFT, but the CRAFT models exist if you don't have access to TensorRT and want a heavyweight option that's a bit faster than SwinIR. 2x_AniSD_DC_DAT2_97500 is probably king in terms of quality, but I strongly recommend having a 4090 + TensorRT for DAT2 video inference.
+
+![AniSD Chart](https://github.com/Sirosky/Upscale-Hub/assets/2752448/0115246a-b192-48f4-919a-ed1f8941f140)
+
 # 🙆 Overview
 
 AniSD is a suite of specialized SISR models trained to restore and upscale standard definition digital anime from ~2000s and onwards, including both both WEB and DVD releases. Faithfulness to the source and natural-looking output are the guiding principles behind the training of the AniSD models. This means avoiding oversharpened output (which can look especially absurd on standard definition sources), minimizing upscaling artifacts, retaining the natural detail of the source and of course, fixing the standard range of issues found in many DVD/WEB release (chroma issues, compression, haloing/ringing, blur, dotcrawl, banding, etc.).
@@ -27,7 +33,7 @@ A variety of SISR architectures are represented in the AniSD suite. Below is an 
 
 ## Speeds
 
-The below summarizes the speeds of each of the archs used in AniSD. As you can see, **Compact** and **SPAN** easily lead the pack. Given that both are very capable lightweight archs, they should be the default pick in most scenarios. **CRAFT**, while classed as a heavyweight option, has respectable Pytorch inference speed, but does not work with TensorRT. **SwinIR Small** lags behind CRAFT in terms of Pytorch inference, but has impressive TensorRT performance for an arch of its size. Lastly, **DAT2** is a real snail, really only viable for video when used with TensorRT.
+The below summarizes the speeds of each of the archs used in AniSD. As you can see, **Compact** and **SPAN** easily lead the pack. Given that both are very capable lightweight archs, they should be the default pick in most scenarios. **CRAFT**, while classed as a heavyweight option, has respectable Pytorch inference speed, but does not work with TensorRT. **SwinIR Small** lags behind CRAFT in terms of Pytorch inference, but has impressive TensorRT performance for an arch of its size, and I consider generally superior to CRAFT. Lastly, **DAT2** is a real snail, really only viable for video when used with TensorRT.
 
 ### Pytorch (4090, 640x480 input)
 
