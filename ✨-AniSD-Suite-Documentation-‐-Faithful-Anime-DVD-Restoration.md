@@ -3,7 +3,7 @@
 - **General-Purpose**: **2x_AniSD_G6i1_SPAN_215K** and **2x_AniSD_AC_G6i2b_SPAN_190K**. These should be capable of handing most DVD sources, but if not, look at the Heavyweight Options below.
 - **Heavyweight Options**: **2x_AniSD_AC_G6i2b_SwinIR_117500** (especially if you have access to TensorRT). I consider SwinIR to be better than CRAFT, but the CRAFT models exist if you don't have access to TensorRT and want a heavyweight option that's a bit faster than SwinIR at Pytorch inference. 2x_AniSD_DC_DAT2_97500 is probably king in terms of quality, but I strongly recommend having a 4090 + TensorRT for DAT2 video inference (and a lot of patience!).
 
-![AniSD Chart](https://github.com/Sirosky/Upscale-Hub/assets/2752448/0115246a-b192-48f4-919a-ed1f8941f140)
+![AniSD Chart](https://github.com/Sirosky/Upscale-Hub/assets/2752448/79a458ea-1f7a-4dcc-84c8-4884962eb0b2)
 
 # 🙆 Overview
 
