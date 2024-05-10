@@ -45,7 +45,7 @@ As of time of writing, JaNai GUI's engine building isn't completely working-- so
 4.  Then, navigate to `JaNai Base Directory\mpv-upscale-2x_animejanai\vapoursynth64\plugins`, and drag in the DLL files screenshotted below. This should also replace a few additional files in the `plugins` folder.  
 ![7zFM_4rpDcJPKIB](https://github.com/Sirosky/Upscale-Hub/assets/2752448/fdb84f2a-5382-4de0-9f18-789e6fa7db98)
 
-5.  Then, while still being in the `plugins` folder, also drag in the `vsmlrt-cuda` and `vsort` folders from the VSMLRT zip, as shown below. This should replace the existing items in the folder.  
+5.  Then, while still being in the `plugins` folder, also drag in the `vsmlrt-cuda` and `vsort` folders from the VSMLRT zip, as shown below. This should replace the existing items in the folder.  **NOTE:** It seems like the `vsov` folder may be needed as well. Just to be safe, drag in the `vsov` folder as well.
 ![7zFM_Kr74vJKiIR](https://github.com/Sirosky/Upscale-Hub/assets/2752448/bd3b7dd9-7164-4698-a0ac-fcbb11b744d9)
     
 6.  Done! With this, you should be on the newest version of VSMLRT. Let's get over to building engines.
