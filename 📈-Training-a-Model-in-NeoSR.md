@@ -8,7 +8,7 @@ We will be using [neosr](https://github.com/muslll/neosr), which is the overall 
 
 Make sure you download each of the following, or have them installed on your system already. The installation of each of these should be just a matter of selecting your system specifications, downloading the installer and running the installer.
 
-- [Python 3.11](https://www.python.org/downloads/)
+- [Python 3.12](https://www.python.org/downloads/)
 - [CUDA](https://developer.nvidia.com/cuda-downloads?target_os=Windows&target_arch=x86_64&target_version=11)
 - [Pytorch 2.0 and TorchVision](https://pytorch.org/get-started/locally/): the defaults should work: Stable, Windows, pip, Python and either CUDA version.
 - [chaiNNer](/C:/Program%20Files/Joplin/resources/app.asar/chainner.app "chainner.app"): not a requirement per se, but I consider it basically mandatory for dataset preparation.
