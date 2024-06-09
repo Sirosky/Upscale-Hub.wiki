@@ -15,7 +15,11 @@ Make sure you download each of the following, or have them installed on your sys
 
 # Building a Dataset
 
-The dataset is probably the single most important component that goes into your model. It is essentially THE determining factor in your model's characteristics. Dataset building is time-consuming and an art in its own right, but also incredibly rewarding when you create a dataset that works. There are two types of datasets: datasets for on the fly degradation \[OTF\] and image pairs. If you're not too interested in building a dataset, you can also use pre-built datasets online. You can also find them in the Enhance Everything Discord.
+The dataset is probably the single most important component that goes into your model. It is essentially THE determining factor in your model's characteristics. Dataset building is time-consuming and an art in its own right, but also incredibly rewarding when you create a dataset that works. There are two types of datasets: datasets for on the fly degradation \[OTF\] and image pairs. If you're not too interested in building a dataset, you can also use pre-built datasets online, such as [Nomos](https://github.com/muslll/neosr?tab=readme-ov-file#-datasets). You can also find additional datasets in the Enhance Everything Discord.
+
+## Image Selection
+
+An oft-overlooked step to dataset construction is selecting a good variety of images that contain useful information for the model to learn. Images that are very simple, such as a picture of a featureless white wall, probably won't do much for your model (unless you're training a model on featureless white walls). Curated datasets such as Nomos will filter out low-information images, but otherwise, you'll have to do it yourself.
 
 ## Image Pairs
 
@@ -62,7 +66,7 @@ _An example of a synthetic HR-- remember, don't overdo the alterations made to t
 
 ### Synthetic LRs
 
-This is the opposite of synthetic HRs-- you generate LRs from existing HRs. This is typically done by downscaling by .50% or 25% (depending on the scale of your model), then applying degradations. Fortunately, degradations can be easily applied through something such as Kim's [dataset destroyer](https://github.com/Kim2091/helpful-scripts/tree/main/Dataset%20Destroyer). Some degradations can be applied through chaiNNer as well. Power users will often also leverage AviSynth or VapourSynth to assist with degradations. Typically, you'll want to ensure your synthetic HRs have at least blur and some form of compression applied. That way, the model trained will learn to deblur (sharpen basically) and fix compression artifacting.
+This is the opposite of synthetic HRs-- you generate LRs from existing HRs. This is typically done by downscaling by .50% or 25% (depending on the scale of your model), then applying degradations. Fortunately, degradations can be easily applied through something such as Kim's [dataset destroyer](https://github.com/Kim2091/helpful-scripts/tree/main/Dataset%20Destroyer) or umzi's [dataset destroyer](https://github.com/umzi2/wtp_dataset_destroyer/tree/master) (a bit more complicated, but more features). Some degradations can be applied through chaiNNer as well. Power users will often also leverage AviSynth or VapourSynth to assist with degradations. Typically, you'll want to ensure your synthetic HRs have at least blur and some form of compression applied. That way, the model trained will learn to deblur (sharpen basically) and fix compression artifacting.
 
 A common pitfall to avoid when using synthetic LRs is overzealous application of compression and blur. While it's important to make sure the model learns to deal with compression artifacting, applying too much compression will hurt model's ability to retain details. Similarly, too much blur will hurt detail retention and confuse the model during the training process. It'll also cause oversharpening, which is rarely desireable. So in essence, keep a balance!
 
