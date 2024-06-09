@@ -3,7 +3,7 @@
 - **General-Purpose**: **2x_AniSD_G6i1_SPAN_215K** and **2x_AniSD_AC_G6i2b_SPAN_190K**. These should be capable of handing most DVD sources, but if not, look at the Heavyweight Options below.
 - **Heavyweight Options**: **2x_AniSD_AC_RealPLKSR_127500**. RealPLKSR demonstrated superior generalization capabilities to even SwinIR, while consuming far less VRAM and roughly the same inference speed. Depending on system specifications, DirectML inference and TensorRT inference are both good options. 2x_AniSD_DC_DAT2_97500 is probably king in terms of quality, but I strongly recommend having a 4090 + TensorRT for DAT2 video inference (and a lot of patience!).
 
-![AniSD Chart](https://github.com/Sirosky/Upscale-Hub/assets/2752448/79a458ea-1f7a-4dcc-84c8-4884962eb0b2)
+![AniSD Chart](https://github.com/Sirosky/Upscale-Hub/assets/2752448/2deaaa03-ef0b-4f93-9b33-6207f03937aa)
 
 # 🙆 Overview
 
