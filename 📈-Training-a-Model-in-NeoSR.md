@@ -21,6 +21,30 @@ The dataset is probably the single most important component that goes into your 
 
 An oft-overlooked step to dataset construction is selecting a good variety of images that contain useful information for the model to learn. Images that are very simple, such as a picture of a featureless white wall, probably won't do much for your model (unless you're training a model on featureless white walls). Curated datasets such as Nomos will filter out low-information images, but otherwise, you'll have to do it yourself.
 
+On this subject, [musl](https://github.com/muslll), the developer of neosr, prepared the following examples and his thoughts.
+
+### Image 1 (Realistic)
+
+![https __cdn discordapp com_attachments_549520096612188181_1220466188958695566_sample](https://github.com/Sirosky/Upscale-Hub/assets/2752448/808a6800-403d-470b-aecd-27836014fd1d)
+
+* Has 5 different 'domains': grass, geometric object (car), sand, rocks, water. Diversity is key on any dataset. Anywhere the network "look" at that tile it will learn something new.
+* No noise, sharp all the way through, near perfect dynamic range.
+* High and medium frequencies. Textures provide high frequency details, while parts of the water have difficult medium frequencies.
+
+### Image 2 (Art / Animation)
+
+![https __cdn discordapp com_attachments_549520096612188181_1220466189248237709_sample_anime](https://github.com/Sirosky/Upscale-Hub/assets/2752448/3f9455b6-36cd-4e59-84fc-ebc39617cc1f)
+
+* Has two domains: the foreground line art and the background, both in different styles.
+* Complex and varies in shades.
+* Sharp, no compression or grain/noise.
+
+> [!NOTE]  
+> Author's note: High frequency details are important for the purposes of art / animation as well-- not just for realistic images.
+
+> [!NOTE]  
+> Author's note 2: This diverges from musl's perspective, but I consider it essential to make sure depth of field and other "intentional blur" effects are included in the dataset, rather than just images which are sharp all the way through. This allows the model to learn when to leave intentional blur effects alone, and not just deblur the entire image to the detriment of faithfulness to the source.
+
 ## Image Pairs
 
 Image pair datasets are what this guide will be focused on. Image pairs consist of a high resolution image \[HR\] and a low resolution image \[LR\]. Before you begin training, you should build your own image pair dataset (more on this shortly). Paired datasets also have the following additional requirements and consideration:
@@ -84,17 +108,15 @@ I'll only discuss OTF briefly, as I don't use OTF much myself. Unlike image pair
 
 ## Validation Dataset \[Recommended\]
 
-A validation dataset is not required, but it's still highly recommended. It will likely be your primary means of confirming your mode's progress. A validation dataset is essentially a dataset consisting of either single images or image pairs (I'd recommend no more than 8-10 images or pairs). At preset points during training, the training platform will generate images using the model's current state, and if using image pairs and you turn on the relevant settings in the config, compare them to the HRs from the validation dataset using PSNR and SSIM. Image pair validation datasets essentially represent the ideal of what your model should achieve, and the images generated during the validation process help you determine how close you are to that ideal.
+A validation dataset is not required, but it's still highly recommended. It will likely be your primary means of confirming your mode's progress. A validation dataset is essentially a dataset consisting of either single images or image pairs (I'd recommend no more than 8-10 images or pairs). At preset points during training, the training platform will generate images using the model's current state, and if using image pairs and you turn on the relevant settings in the config, compare them to the HRs from the validation dataset using PSNR, DISTS and/or and SSIM. Image pair validation datasets essentially represent the ideal of what your model should achieve, and the images generated during the validation process help you determine how close you are to that ideal.
 
 As for what to include, for starters, you can include just images from your dataset if you have truly nothing else. But ideally, you'll want the validation dataset to be truly representative of the sources the model is intended for. Going one step further, you can even have individual images/pairs in your validation dataset represent the model's ability in different areas. For example, you can have one image or pair with large numbers of high frequency details serve to judge your model's detail retention ability. Or you could have a heavily degraded image or pair serve to judge your model's anti-compression abilities.
 
-### PSNR and SSIM
+### PSNR, DISTS and/or and SSIM
 
-For anime and cartoons, a very well-tuned validation dataset *and* a good model should generate PSNR values of 38 or higher when the model is doing well. In general, the higher the better, though I rarely see PSNR values above 45. I personally don't pay much attention to the SSIM metric, as I find PSNR to be more accurate.
+For PSNR and SSIM, you want the values as high as possible. For DISTS, you want the value as low as possible. Frankly however, all three metrics should only be used _very_ loosely as guidance on how the model is progressing. Oftentimes, after visually comparing the output, you may find that checkpoints with worst validation values actually look better than checkpoints with superior validation values. I find that validation metrics are most useful for flagging when the model is generating horrible artifacts.
 
-For models trained on real-life media such as TV shows and movies, PSNR and SSIM become much less useful. For example, a model retaining grain, which can be very much desireable, might throw off PSNR and SSIM.
-
-Ultimately, while the validation values can be helpful tools, I _strongly_ recommend validating the results visually. There's no substitute for the Mark 1 eyeball! More on this later when we actually get a model trained up. :)
+Thus, you absolutely should validate the results visually. There's no substitute for the Mark 1 eyeball! More on this later when we actually get a model trained up. :)
 
 ## Other Dataset Considerations
 
@@ -205,7 +227,7 @@ Now, all there's left to do is to monitor the progress of your model. Ideally, y
 	 # ssim: 0.9978	Best: 0.9979 @ 5000 iter
 ```
 
-As I mentioned, I typically only pay attention to the PSNR value as I find it to be the most accurate. Here, you can see a PSNR value of over 45, which is extremely high. The SSIM value is also in agreement, at .9978 (out of 100). So this model is in very good shape. But what's this? Why is our current PNSR value (on the left, 45.6487) lower than the Best value of 45.9801 at 5,000 iterations? This _may_ indicate that the model actually peaked at 5,000 iterations. As mentioned before, it's time to bring out the big guns: the Mark 1 eyeball. Never just look at the value and take it at face value!
+Here, you can see a PSNR value of over 45, which is extremely high. The SSIM value is also in agreement, at .9978 (out of 100). So this model is in very good shape. But what's this? Why is our current PNSR value (on the left, 45.6487) lower than the Best value of 45.9801 at 5,000 iterations? This _may_ indicate that the model actually peaked at 5,000 iterations. As mentioned before, it's time to bring out the big guns: the Mark 1 eyeball. Never just look at the value and take it at face value!
 
 You can find the model's generated validation images under `neosr`>`experiments`>folder with your model name>`visualization`. Here, you'll see images generated from your validation dataset's LRs. You will then want to compare the generated images between themselves, and also with the validation dataset's HRs. With a visual check, you can determine whether the model is still training, stagnating or has gone FUBAR.
 
