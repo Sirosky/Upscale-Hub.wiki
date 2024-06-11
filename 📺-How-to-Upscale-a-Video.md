@@ -64,12 +64,15 @@ As of time of writing, JaNai GUI's engine building isn't completely working-- so
 
 ***
 
-**SwinIR**
+**SwinIR / Real PLKSR**
 
-SwinIR only works with static axes ONNX, such as the ones provided with AniSD. FP16 engine provides optimal speeds-- see below for an example command.
+SwinIR  / Real PLKSR only work with static axes ONNX, such as the ones provided with AniSD. FP16 engine provides optimal speeds-- see below for an example command.
 `trtexec.exe --fp16 --onnx="2x_AniSD_AC_G6i2b_SwinIR_117500_256x320_fp32.onnx" --saveEngine=2x_AniSD_AC_G6i2b_SwinIR_117500_256x320_fp32.engine --inputIOFormats=fp32:chw --outputIOFormats=fp32:chw --tacticSources=+CUDNN,-CUBLAS,-CUBLAS_LT --skipInference`
 
-Note that SwinIR the tile size used by the ONNX file **cannot** exceed the dimensions of the video. In the example above, the tile size is 320x256-- which is much smaller than most video files. A good rule of thumb is that the ONNX file's tile size should be half of the video file size for optimal speeds (at least when I tested on my system)
+Note that the tile size used by the ONNX file **cannot** exceed the dimensions of the video. In the example above, the tile size is 320x256-- which is much smaller than most video files. A good rule of thumb is that the ONNX file's tile size should be half of the video file size for optimal speeds (at least when I tested on my system)
+
+> [!TIP]
+> Real PLKSR also supports DML inference, which is easier to deal with than TensorRT (none of the static ONNX jank), and may potentially be faster depending on your system specifications. For Real PLKSR, I would recommend testing DML vs. TRT inference speed if you have a nvidia GPU. If you don't have a nvidia GPU, DML would likely be the way to go.
 
 This command should also work for OmniSR, but you may need to disable the `--fp16` flag.
 
@@ -88,3 +91,13 @@ Note the use of `--bf16`. FP16 engine does **not** work with DAT2. You can custo
 8.  Open JaNai, and navigate to `ONNX Model Path`. Click `Select File` as shown in the earliest section of the guide. You should see the ONNX file you dragged in earlier. Select it.
 9.  Load videos and tweak whatever other settings you need to change. Then, hit `Upscale`. It should skip the engine building process and load the engine you dragged in, and start inference!
 10.  Enjoy your boosted inference speed!
+
+# 👀 DirectML for AniSD and Other Custom Models (Easy)
+
+[DirectML](https://github.com/microsoft/DirectML) is an alternative inference backend such as NCNN and Pytorch. To use DML, simply select DirectML in the Upscaling Backend options in JN GUI (marked as #4) and load in an ONNX as you normally would.
+
+![](https://private-user-images.githubusercontent.com/2752448/296618534-869fd457-0bf4-4d62-b84b-6074d00377fd.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MTgxMzI1NTEsIm5iZiI6MTcxODEzMjI1MSwicGF0aCI6Ii8yNzUyNDQ4LzI5NjYxODUzNC04NjlmZDQ1Ny0wYmY0LTRkNjItYjg0Yi02MDc0ZDAwMzc3ZmQucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI0MDYxMSUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNDA2MTFUMTg1NzMxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9NTE0ZDQwOWViMGZiNzg1ZjFjNzkxYzA1YmQyZWJiOTAzNDA0OGU2MDBiYmFlM2FiZTA5NzhlNTA5YjRlMWE3OCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmYWN0b3JfaWQ9MCZrZXlfaWQ9MCZyZXBvX2lkPTAifQ.4SZxWrV6KSUatjllovaJsMFcRaHhf_hoSG5vhxNPit8)
+
+While TensorRT is the fastest inference backend for many archs, DML remains a good option for those without nvidia GPUs. It's worth noting that for Real PLKSR, I actually experienced faster inference speeds using DML than TensorRT, which renders DML the no-brainer option on my system. From community testing though, some people noted faster Real PLKSR inference with TensorRT over DML, so I recommend testing on your own system to confirm what works best.
+
+DML can take dynamic ONNX, which makes it more accessible (think any ONNX converted in chaiNNer) for some archs. However, DML does not appear to work with SwinIR and DAT.
