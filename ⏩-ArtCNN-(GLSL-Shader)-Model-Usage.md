@@ -28,3 +28,11 @@ Ctrl+0      no-osd change-list glsl-shaders clr ""; show-text "GLSL shaders clea
 
 This assumes that your shaders are saved into a `shaders` folder in your mpv directory. The setting will allow you to toggle the shader on and off with `Ctrl + 1`. `Ctrl + 0` can be used to clear all shaders.
 
+## Confirming the Shader is Active
+
+During playback of a video, press `Tab`. This should bring up a bunch information. Then, press `2`. This should bring up a screen with the active changes being applied to each frame. If the shader was successfully activated, you should see a large number of ArtCNN-related entries on the screen. Press `Tab` again to dismiss the screen.
+
+![mpvnet_OAV4YPsWS5](https://github.com/Sirosky/Upscale-Hub/assets/2752448/64ed08ca-b41c-47a1-a429-0234998a1a6e)
+
+
+
