@@ -4,7 +4,11 @@
 
 - A video player that supports GLSL shaders. The shaders have only been tested with [mpv video player](https://mpv.io/installation/).
 
-## How to Use
+## Basics
+
+- If you're using a fresh install of mpv create `mpv.conf` and `input.conf` files in the base directory (or find pre-made configs online-- there's TONs of them).
+
+![explorer_SOyWGAttQG](https://github.com/Sirosky/Upscale-Hub/assets/2752448/98270b62-7c67-4c53-aa08-4768225d8824)
 
 - In `mpv.conf`, have the following settings:
 
@@ -13,10 +17,13 @@ vo=gpu-next
 gpu-api=vulkan
 ```
 
-If you're on a fresh install of mpv, and don't have a `mpv.conf`, you can simply create your own or download one of the many pre-made configurations online.
+## Activating the Shader
 
 - In `input.conf`, add the following:
 
-`Ctrl+1      change-list glsl-shaders toggle "~~/shaders/ArtCNN_Shader_Name.glsl"`
+`Ctrl+1      change-list glsl-shaders toggle "~~/shaders/ArtCNN_Shader_Name.glsl"
+Ctrl+0      no-osd change-list glsl-shaders clr ""; show-text "GLSL shaders cleared"
+`
 
-This assumes that your shaders are saved into a `shaders` folder in your mpv directory. The setting will allow you to toggle the shader on and off with `Ctrl + 1`. 
+This assumes that your shaders are saved into a `shaders` folder in your mpv directory. The setting will allow you to toggle the shader on and off with `Ctrl + 1`. `Ctrl + 0` can be used to clear all shaders.
+
