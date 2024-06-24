@@ -21,9 +21,10 @@ gpu-api=vulkan
 
 - In `input.conf`, add the following:
 
-`Ctrl+1      change-list glsl-shaders toggle "~~/shaders/ArtCNN_Shader_Name.glsl"
+```
+Ctrl+1      change-list glsl-shaders toggle "~~/shaders/ArtCNN_Shader_Name.glsl"
 Ctrl+0      no-osd change-list glsl-shaders clr ""; show-text "GLSL shaders cleared"
-`
+```
 
 This assumes that your shaders are saved into a `shaders` folder in your mpv directory. The setting will allow you to toggle the shader on and off with `Ctrl + 1`. `Ctrl + 0` can be used to clear all shaders.
 
