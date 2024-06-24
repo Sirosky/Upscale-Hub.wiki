@@ -10,7 +10,7 @@
 
 ```
 vo=gpu-next
-gpu-api=vulcan
+gpu-api=vulkan
 ```
 
 If you're on a fresh install of mpv, and don't have a `mpv.conf`, you can simply create your own or download one of the many pre-made configurations online.
