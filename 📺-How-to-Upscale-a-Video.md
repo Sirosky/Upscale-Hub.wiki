@@ -64,9 +64,9 @@ As of time of writing, JaNai GUI's engine building isn't completely working-- so
 
 ***
 
-**SwinIR / Real PLKSR**
+**SwinIR**
 
-SwinIR  / Real PLKSR only work with static axes ONNX, such as the ones provided with AniSD. FP16 engine provides optimal speeds-- see below for an example command.
+SwinIR  only works with static axes ONNX, such as the ones provided with AniSD. FP16 engine provides optimal speeds-- see below for an example command.
 `trtexec.exe --fp16 --onnx="2x_AniSD_AC_G6i2b_SwinIR_117500_256x320_fp32.onnx" --saveEngine=2x_AniSD_AC_G6i2b_SwinIR_117500_256x320_fp32.engine --inputIOFormats=fp32:chw --outputIOFormats=fp32:chw --tacticSources=+CUDNN,-CUBLAS,-CUBLAS_LT --skipInference`
 
 Note that the tile size used by the ONNX file **cannot** exceed the dimensions of the video. In the example above, the tile size is 320x256-- which is much smaller than most video files. A good rule of thumb is that the ONNX file's tile size should be half of the video file size for optimal speeds (at least when I tested on my system)
@@ -84,6 +84,12 @@ DAT2 doesn't require static ONNX, but _does_ require static engine. You can use 
 
 Note the use of `--bf16`. FP16 engine does **not** work with DAT2. You can customize `--optShapes` to your target resolution-- in the example, it's targeted at 640x480.
 
+**RealPLKSR**
+
+RealPLKSR works with dynamic engine and ONNX. Make sure to use FP16 engine, otherwise it'll be slower than using it with DML inference (at which point, might as well just use DML).
+
+`trtexec.exe --fp16 --onnx="2x_AniSD_AC_RealPLKSR_127500_fp32_FO_dynamic_FP16e.onnx" --optShapes=input:1x3x480x640 --saveEngine=2x_AniSD_AC_RealPLKSR_127500_fp32_FO_dynamic_FP16e.engine --inputIOFormats=fp32:chw --outputIOFormats=fp32:chw --tacticSources=+CUDNN,-CUBLAS,-CUBLAS_LT --skipInference`
+
 ***
 
 6.  When you run the command, you should see a bunch of text spew out. Don't panic if it prints a bunch of errors-- all that matters is that you get a `.engine` file at the end. Be patient-- the engine building process can take up to 30 minutes.
@@ -98,6 +104,6 @@ Note the use of `--bf16`. FP16 engine does **not** work with DAT2. You can custo
 
 ![](https://private-user-images.githubusercontent.com/2752448/296618534-869fd457-0bf4-4d62-b84b-6074d00377fd.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MTgxMzI1NTEsIm5iZiI6MTcxODEzMjI1MSwicGF0aCI6Ii8yNzUyNDQ4LzI5NjYxODUzNC04NjlmZDQ1Ny0wYmY0LTRkNjItYjg0Yi02MDc0ZDAwMzc3ZmQucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI0MDYxMSUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNDA2MTFUMTg1NzMxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9NTE0ZDQwOWViMGZiNzg1ZjFjNzkxYzA1YmQyZWJiOTAzNDA0OGU2MDBiYmFlM2FiZTA5NzhlNTA5YjRlMWE3OCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmYWN0b3JfaWQ9MCZrZXlfaWQ9MCZyZXBvX2lkPTAifQ.4SZxWrV6KSUatjllovaJsMFcRaHhf_hoSG5vhxNPit8)
 
-While TensorRT is the fastest inference backend for many archs, DML remains a good option for those without nvidia GPUs. It's worth noting that for Real PLKSR, I actually experienced faster inference speeds using DML than TensorRT, which renders DML the no-brainer option on my system. From community testing though, some people noted faster Real PLKSR inference with TensorRT over DML, so I recommend testing on your own system to confirm what works best.
+While TensorRT is the fastest inference backend for many archs, DML remains a good option for those without nvidia GPUs. It's worth noting that RealPLKSR is also surprisingly quick with DML.
 
 DML can take dynamic ONNX, which makes it more accessible (think any ONNX converted in chaiNNer) for some archs. However, DML does not appear to work with SwinIR and DAT.
