@@ -71,9 +71,6 @@ SwinIR  only works with static axes ONNX, such as the ones provided with AniSD. 
 
 Note that the tile size used by the ONNX file **cannot** exceed the dimensions of the video. In the example above, the tile size is 320x256-- which is much smaller than most video files. A good rule of thumb is that the ONNX file's tile size should be half of the video file size for optimal speeds (at least when I tested on my system)
 
-> [!TIP]
-> Real PLKSR also supports DML inference, which is easier to deal with than TensorRT (none of the static ONNX jank), and may potentially be faster depending on your system specifications. For Real PLKSR, I would recommend testing DML vs. TRT inference speed if you have a nvidia GPU. If you don't have a nvidia GPU, DML would likely be the way to go.
-
 This command should also work for OmniSR, but you may need to disable the `--fp16` flag.
 
 **DAT2**
@@ -89,6 +86,9 @@ Note the use of `--bf16`. FP16 engine does **not** work with DAT2. You can custo
 RealPLKSR works with dynamic engine and ONNX. Make sure to use FP16 engine, otherwise it'll be slower than using it with DML inference (at which point, might as well just use DML).
 
 `trtexec.exe --fp16 --onnx="2x_AniSD_AC_RealPLKSR_127500_fp32_FO_dynamic_FP16e.onnx" --optShapes=input:1x3x480x640 --saveEngine=2x_AniSD_AC_RealPLKSR_127500_fp32_FO_dynamic_FP16e.engine --inputIOFormats=fp32:chw --outputIOFormats=fp32:chw --tacticSources=+CUDNN --skipInference`
+
+> [!TIP]
+> Real PLKSR also supports DML inference, which isn't as fast as TRT inference, but is still a reasonably fast option. See below for further information on DML inference.
 
 ***
 
