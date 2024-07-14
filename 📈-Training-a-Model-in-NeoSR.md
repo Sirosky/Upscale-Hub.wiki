@@ -49,7 +49,7 @@ On this subject, [musl](https://github.com/muslll), the developer of neosr, prep
 
 Image pair datasets are what this guide will be focused on. Image pairs consist of a high resolution image \[HR\] and a low resolution image \[LR\]. Before you begin training, you should build your own image pair dataset (more on this shortly). Paired datasets also have the following additional requirements and consideration:
 
-- The HR should be either 2x or 4x the size of the LR, depending on the scale of the model you choose to train.
+- The HR should be either 1x, 2x or 4x the size of the LR, depending on the scale of the model you choose to train. 3x is a thing as well, though not all archs support 3x.
 - The LR should represent the source you plan the model to work on in terms of degradations represented (i.e., the problems the source has, such as blur, compression, etc.). The model will learn to correct these flaws, guided by the HRs.
 - The HR should represent what the source *should* look like after going through the model (hence HRs also being referred to as ground truth).
 - The images must be closely aligned. Warping or one image being a few frames off will only serve to confuse the model and produce muddled results.
@@ -104,7 +104,9 @@ As mentioned earlier, you might often want to mix and match a combination of the
 
 ## OTF
 
-I'll only discuss OTF briefly, as I don't use OTF much myself. Unlike image pairs, OTF datasets... well, do not have pairs. They're a collection of images which get degraded in realtime (typically through the REAL-ESRGAN degradation pipeline) while training. This extends the training time, but can produce good results. That being said, OTF is really only suited for models focusing on real-life sources. If you're training an anime or a cartoon model, stick with image pairs. Anime and cartoons have their own specific considerations which OTF does not address. I will say that a pitfall I see in OTF models is the over-aggressive use of degradation. If not carefully tuned, OTF generates very strong degradations, which models often can't handle properly without massive detail loss. Like with manually generated synthetic LRs, experiment to see what works, and strike a balance!
+I'll only discuss OTF briefly, as I don't use OTF much myself. Unlike image pairs, OTF datasets... well, do not have pairs. They're a collection of images which get degraded in realtime (typically through the REAL-ESRGAN degradation pipeline) while training. This extends the training time, but can produce good results. That being said, OTF is really only suited for models focusing on real-life sources. If you're training an anime or a cartoon model, stick with image pairs. Anime and cartoons have their own specific considerations which OTF does not address.
+
+A pitfall I see in OTF models is the over-aggressive use of degradation. If not carefully tuned, OTF generates very strong degradations, which models often can't handle properly without massive detail loss. @phhofm has a great writeup on OTF [here](https://github.com/Phhofm/models?tab=readme-ov-file#real-esrgan-pipeline-otf-settings), including recommended settings. I highly recommend checking it out if you choose to pursue the OTF route.
 
 ## Validation Dataset \[Recommended\]
 
@@ -143,13 +145,13 @@ Now that you have a dataset, the next step will be to install the actual trainin
 
 Configs are how you prepare the training software to actually train the model on the dataest you prepared.
 
-1.  Navigate to the `options` folder in your neosr base folder, and find the `train_compact.yml` file.
+1.  Navigate to the `options` folder in your neosr base folder, and find the `train_compact.toml` file.
 2.  Open it up, and take a look at the [Configuration Walkthrough](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough) in the neosr wiki page. The default config is very good, but you'll want to at least fill in the paths to your datasets.
 
 You should generally be following the default settings in the config, but in the order of appearance, here are a few notes regarding the config:
 
 - I recommend keeping `use_amp`, `bfloat16` and `compile` off. You can experiment with AMP and bfloat16 later, but they can be unstable with some systems/configs.
-- The default `gt_size` and `batch_size` in the config is a perfectly reasonably value. But if you have the VRAM and system resources, turning them up can greatly help with your model quality (though it'll slow training too). Typical `gt_size` used for 2x models include 128, 192 and 256. `gt_size` don't need to be multiples of 32, and their requirements will vary between archs, but most people stick to multiples of 32 just to avoid potential issues and keep things consistent. `batch_size` helps with training stability, which can be very important for less stable archs. Please refer to the [Monitor Training](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%93%88-Training-a-Model-in-NeoSR#monitor-training) section for an example of training instability.
+- The default `patch_size` and `batch_size` in the config is a perfectly reasonably value. But if you have the VRAM and system resources, turning them up can greatly help with your model quality (though it'll slow training too). Typical `patch_size` used are 32, 48, 64, 96 and 128. It's recommend that `patch_size` is kept as a multiple of 16. `batch_size` helps with training stability, which can be very important for less stable archs. Please refer to the [Monitor Training](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%93%88-Training-a-Model-in-NeoSR#monitor-training) section for an example of training instability.
 - You should make sure to use a pretrain. Pretrains for compact can be found [here](https://mega.nz/file/Bc0SmIyK#ThTyculaFvrLGMIY8FicUUWBem8O_ZF8LgpPXCn7aVQ). Pretrains serve as a starting point to your training, and will speed up the process substantially. Make sure to pick just the normal Compact version for your scale (don't pick UltraCompact for example). Without a pretrain, you also won't be able to combine your model with other Compact models that have compatible pretrains (aka interpolation). And for clarification, pretrains are very much just a starting point for your model to help accelerate training, and has limited influence on the actual results. The dataset still remains the most significant factor in your model's output.
 - Make sure to uncomment and fill out the validation dataset information if you have a validation dataset.
 - Don't worry about anything under the `train` section of the config-- the default settings are optimal. Some more advanced users may want to tweak loss values for specific purposes, but the returns are dubious and likely minimal.
@@ -172,10 +174,10 @@ _You should see graphs like the above when opening the tensorboard page._
 
 # Start Training!
 
-Now that you have a dataset created, a neosr installed and a config set up, it's finally time to begin training! Return to your neosr base folder, launch cmd again, and paste in the following: `python train.py -opt options/train_compact.yml`. Note that if you changed the name of the default compact config, you'll have to update the command accordingly.
+Now that you have a dataset created, a neosr installed and a config set up, it's finally time to begin training! Return to your neosr base folder, launch cmd again, and paste in the following: `python train.py -opt options/train_compact.toml`. Note that if you changed the name of the default compact config, you'll have to update the command accordingly.
 
 - If you want to training, press Ctrl+C.
-- If you want to resume training, you can set a resume state in the config file (found in the `experiments` > folder with your model name > `training_states`) or simply use `--auto_resume` , such as `python train.py -opt options/train_compact.yml --auto_resume` as your training command to start from the last stopped point.
+- If you want to resume training, you can set a resume state in the config file (found in the `experiments` > folder with your model name > `training_states`) or simply use `--auto_resume` , such as `python train.py -opt options/train_compact.toml --auto_resume` as your training command to start from the last stopped point.
 
 If all is working as intended, you should see something like this. 
 
