@@ -176,7 +176,7 @@ _You should see graphs like the above when opening the tensorboard page._
 
 Now that you have a dataset created, a neosr installed and a config set up, it's finally time to begin training! Return to your neosr base folder, launch cmd again, and paste in the following: `python train.py -opt options/train_compact.toml`. Note that if you changed the name of the default compact config, you'll have to update the command accordingly.
 
-- If you want to training, press Ctrl+C.
+- If you want to end training, press Ctrl+C.
 - If you want to resume training, you can set a resume state in the config file (found in the `experiments` > folder with your model name > `training_states`) or simply use `--auto_resume` , such as `python train.py -opt options/train_compact.toml --auto_resume` as your training command to start from the last stopped point.
 
 If all is working as intended, you should see something like this. 
