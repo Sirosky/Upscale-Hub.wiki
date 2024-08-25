@@ -104,9 +104,9 @@ However, note that RealPLKSR with dysample (should be indicated in the model des
 
 # 👀 DirectML for AniSD and Other Custom Models (Easy)
 
-[DirectML](https://github.com/microsoft/DirectML) is an alternative inference backend such as NCNN and Pytorch. To use DML, simply select DirectML in the Upscaling Backend options in JN GUI (marked as #4) and load in an ONNX as you normally would.
+[DirectML](https://github.com/microsoft/DirectML) is an alternative inference backend such as NCNN and Pytorch. To use DML, simply select DirectML in the Upscaling Settings options and load in an ONNX as you normally would.
 
-![](https://private-user-images.githubusercontent.com/2752448/296618534-869fd457-0bf4-4d62-b84b-6074d00377fd.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MTgxMzI1NTEsIm5iZiI6MTcxODEzMjI1MSwicGF0aCI6Ii8yNzUyNDQ4LzI5NjYxODUzNC04NjlmZDQ1Ny0wYmY0LTRkNjItYjg0Yi02MDc0ZDAwMzc3ZmQucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI0MDYxMSUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNDA2MTFUMTg1NzMxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9NTE0ZDQwOWViMGZiNzg1ZjFjNzkxYzA1YmQyZWJiOTAzNDA0OGU2MDBiYmFlM2FiZTA5NzhlNTA5YjRlMWE3OCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmYWN0b3JfaWQ9MCZrZXlfaWQ9MCZyZXBvX2lkPTAifQ.4SZxWrV6KSUatjllovaJsMFcRaHhf_hoSG5vhxNPit8)
+![image](https://github.com/user-attachments/assets/fc2a9352-558c-48b6-93a9-06c08cd0b00d)
 
 While TensorRT is the fastest inference backend for many archs, DML remains a good option for those without nvidia GPUs. It's worth noting that RealPLKSR is also surprisingly quick with DML.
 
