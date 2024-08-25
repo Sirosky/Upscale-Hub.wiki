@@ -2,26 +2,46 @@
 
 This guide is a beginner's introduction on video upscaling, and will focus on the easiest way to get started with video upscaling. This assumes that you already have a model picked out already, and a video you would like to upscale. If you need help downloading or picking a model, [check out this guide](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%A4%B7-How-to-Pick-a-Model).
 
-Note that while chaiNNer and enhancr both have video upscaling capabilities, we are using JaNaiGUI here because it is significantly faster than chaiNNer at videos and free (whereas enhancr is freemium). This makes it the best option for video upscaling if you need a user interface.
+Note that while chaiNNer and enhancr both have video upscaling capabilities, we are using VideoJaNai here because it is significantly faster than chaiNNer at videos and free (whereas enhancr is freemium). This makes it the best option for video upscaling if you need a user interface.
 
 # 📜 Instructions
 
-1.  Install [AnimeJaNaiConverterGui](https://github.com/the-database/AnimeJaNaiConverterGui/releases/tag/0.0.6), which is a free and open source app for upscaling and interpolating videos. Follow the link and download the latest release (either portable and installer).
-2.  Launch the app and you will see the following, which is hopefully self-explanatory:
-&nbsp;
+1.  Install [VideoJaNai](https://github.com/the-database/VideoJaNai/releases), which is a free and open source app for upscaling and interpolating videos. Follow the link and download the latest release (either portable and installer).
+2.  Launch the app and it will begin downloading dependencies. This may take a while. Note that as of time of writing, you may need to re-attempt the download a few times as there have been reports of problems while installing. Use the **Reinstall Python Dependecies** button to attempt a redownload.
 
-![AnimeJaNaiConverterGui_ncValIVGht](https://github.com/Sirosky/Upscale-Hub/assets/2752448/869fd457-0bf4-4d62-b84b-6074d00377fd)
+![image](https://github.com/user-attachments/assets/951239d2-e9e8-4430-ba75-8e168cbae9aa)
 
+3.  After you complete installation, you should be greeted with the following screen.
 
-1.  Select the video you would like to upscale.
-2.  Select where you want the video to be outputted to.
-3.  Load the ONNX file. If the model you downloaded is in PTH format, simply follow [the PTH to ONNX conversion guide](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%9B%A0%EF%B8%8F-Converting-PTH-Models-to-NCNN-and-ONNX).
-4.  Select the backend. For recent NVIDIA GPUs, you want to select TensorRT. Everything else (older NVIDIA GPUs or AMD GPUs), try DirectML first. TensorRT is extremely fast, but limited to fairly new NVIDIA GPUs. I don't know what the exact cutoff is, but 2000s, 3000s and 4000 GPUs definitely support TensorRT.
-5.  Click upscale, and the process should begin. Note that for TensorRT, JaNai GUI will build an **engine** file first. This engine file is GPU-specific (i.e., you can't just build one and share it with a friend), and make take up to 20-3 minutes depending on your specifications and the size of the model. However, this process only happens once for the model-- once you've built an engine for a model, you won't need to do it again the next time you use the model.
+![image](https://github.com/user-attachments/assets/1e9512ef-b4e6-4202-abf4-47091332bd59)
+
+## 1. Input and Output
+
+![image](https://github.com/user-attachments/assets/642a334c-5df2-471a-a8c6-cd156a1b7676)
+
+- From here, you can select the video(s) you want to upscale, as well as where to save them. 
+- Unless you know what you're doing, it's suggested to just stick with FFMPEG presets included. The default presets are the following:
+	- **NVENC**: Fast, but moderate file size and lower quality than x264 / x265.
+	- **x265 (CPU)**: Very slow, but smaller file size and good quality.
+	- **x264 (CPU)**: Slow, but somewhat small file size (bigger than x265) and good quality.
+	- **Lossless (CPU)**: Fast and good quality, but massive file size. Not recommended unless the output is just a temporary or intermediate step.
+
+## 2. Upscale Settings
+
+![image](https://github.com/user-attachments/assets/6cadcb23-7616-48a9-aa44-1f37896f3bf0)
+
+- Load the ONNX model. If the model you downloaded is in PTH format, simply follow [the PTH to ONNX conversion guide](https://github.com/Sirosky/Upscale-Hub/wiki/%F0%9F%9B%A0%EF%B8%8F-Converting-PTH-Models-to-NCNN-and-ONNX).
+- Select the backend. For recent NVIDIA GPUs, you want to select TensorRT. Everything else (older NVIDIA GPUs or AMD GPUs), try DirectML first. TensorRT is extremely fast, but limited to fairly new NVIDIA GPUs. I don't know what the exact cutoff is, but 2000s, 3000s and 4000 GPUs definitely support TensorRT.
+	- For TensorRT, in most instances, you can just use the Automatic TensorRT Engine Settings (a new feature in 1.0.0!). However, if something isn't working, you can try custom engine commands. See the below section for further details on engine conversion.
+- There are also a few settings to adjust resolutions before resizing and after upscaling, should you need it.
+
+## 3. Upscale
+
+- Click upscale, and the process should begin. Note that for TensorRT, VideoJaNai will build an **engine** file first. This engine file is GPU-specific (i.e., you can't just build one and share it with a friend), and make take up to 20-30 minutes depending on your specifications and the size of the model. However, this process only happens once for the model-- once you've built an engine for a model, you won't need to do it again the next time you use the model.
 
 # 👀 TensorRT for AniSD and Other Custom Models (Advanced)
 
-TensorRT is NVIDIA software library designed to optimize AI models on most NVIDIA GPUs. Some models can see up to a **30x uplift in speed** over plain old Pytorch inference. As discussed above, JaNai GUI supports TRT inference. This portion of the guide will cover advanced usage of JaNai GUI to maximize TRT performance and compatibility for models.
+TensorRT is NVIDIA software library designed to optimize AI models on most NVIDIA GPUs. Some models can see up to a **30x uplift in speed** over plain old Pytorch inference. As discussed above, VideoJaNai supports TRT inference. This portion of the guide will cover advanced usage of VideoJaNai to maximize TRT performance and compatibility for models.
 
 ## Basics of TRT Inference
 
@@ -29,38 +49,25 @@ First, you need a model that can be converted from PTH into **ONNX**. Most model
 
 Then, the ONNX file will need to be converted into an **engine** file, which is essentially an optimized version of the model. Some architectures may be compatible with ONNX, but then aren't compatible with the engine conversion process-- this means no TRT inference for them.
 
-Now that you know the basics, let's jump into the setup process.
-
-## Setup
-
-As of time of writing, JaNai GUI's engine building isn't completely working-- some architectures which actually do work with TRT can't convert into engines. And as discussed above, no engine = no TRT inference. However, there is a workaround! We can bypass JaNai's automated engine building by building it manually ourselves. It sounds daunting, but this guide will walk you through step by step.
-
-1.  First, download JaNai GUI 0.0.6, which can be found [here](https://github.com/the-database/AnimeJaNaiConverterGui/releases/tag/0.0.6). Specifically, you want [AnimeJaNaiConverterGui-0.0.6-Portable.7z](https://github.com/the-database/AnimeJaNaiConverterGui/releases/download/0.0.6/AnimeJaNaiConverterGui-0.0.6-Portable.7z), which is the portable version. Once downloaded, extract into a directory of your choice. Why are we using 0.0.6? Because engine building was changed in subsequent versions of the app, which eliminates the workaround I mentioned above.
-    
-2.  Now, you will want to upgrade VSMLRT. VSMLRT is the backend of JaNai GUI which is the meat and potatoes that actually allows for TRT inference. This version of JaNai GUI is using an older version of VSMLRT. Grab the [newest one from the Github releases page](https://github.com/AmusementClub/vs-mlrt/releases). As of time of writing, this is [v14.test4](https://github.com/AmusementClub/vs-mlrt/releases/tag/v14.test4). You'll want the version that says vsmlrt-windows-x64-cuda.\[versionnumber\].7z-- it's the largest one in terms of filesize, the file should be close to 2GB. Extract the files somewhere.
-    
-3.  Now, go back to your JaNai GUI folder, and navigate to `JaNai Base Directory\mpv-upscale-2x_animejanai`. There, you should see a `vsmlrt.py` file. Replace that `vsmlrt.py` file with the version from the VSMLRT zip you downloaded in step 2.  
-![7zFM_c4ye9JoFst](https://github.com/Sirosky/Upscale-Hub/assets/2752448/7e79ffb7-cdf4-486b-b8af-1e266067a872)
-    
-4.  Then, navigate to `JaNai Base Directory\mpv-upscale-2x_animejanai\vapoursynth64\plugins`, and drag in the DLL files screenshotted below. This should also replace a few additional files in the `plugins` folder.  
-![7zFM_4rpDcJPKIB](https://github.com/Sirosky/Upscale-Hub/assets/2752448/fdb84f2a-5382-4de0-9f18-789e6fa7db98)
-
-5.  Then, while still being in the `plugins` folder, also drag in the `vsmlrt-cuda` and `vsort` folders from the VSMLRT zip, as shown below. This should replace the existing items in the folder.  **NOTE:** It seems like the `vsov` folder may be needed as well. Just to be safe, drag in the `vsov` folder as well.
-![7zFM_Kr74vJKiIR](https://github.com/Sirosky/Upscale-Hub/assets/2752448/bd3b7dd9-7164-4698-a0ac-fcbb11b744d9)
-    
-6.  Done! With this, you should be on the newest version of VSMLRT. Let's get over to building engines.
-    
+As of the 1.0.0, VideoJaNai has greatly improved its engine building behavior. It will correctly recognize architectures (or at least most of them) and use optimal settings to build the engine. However, there may be times where you'll want to build it manually, such as to set optimal resolutions which VideoJaNai otherwise defaults to 1080p. Thus, this guide covers manual engine building.
 
 ## Engine Building
 
-1.  This will assume you have an ONNX model ready on hand-- if not, grab one from the [releases](https://github.com/Sirosky/Upscale-Hub/releases) page.
-2.  Make sure you understand what architecture the model is trained on-- 95% of the time, it will be indicated in the filename. JaNai GUI currently correctly supports engine building for **Compact**, **SPAN** and **ESRGAN**. If you're just looking to use models trained on one of those archs, you can simply go back to the GUI and load the ONNX. The engine conversion should have no problems. However, if you're looking to use models from archs like **SwinIR**, **OmniSR** or **DAT2**, read on!
-3.  Navigate to `JaNai Base Directory\mpv-upscale-2x_animejanai\vapoursynth64\plugins\vsmlrt-cuda`. There, you should see a file called `trtexec.exe`. Copy the ONNX file into this folder.
-4.  Go to the address bar, and type in `cmd`. Hit enter. It should launch command prompt.
+![image](https://github.com/user-attachments/assets/1c96f80e-2618-4570-970a-317e4df2be2b)
 
-![explorer_mBGUWY2t30](https://github.com/Sirosky/Upscale-Hub/assets/2752448/22e691df-76ee-48ce-b3e2-ad216addebf9)
+1. To access the engine building commands, disable Use Automatic TensorRT Engine Settings as indicated above. This will give you some new options to play with.
+2. Then, make sure you know the following about the model you're creating an engine for.
+	1. Does the architecture support TensorRT to begin with? Some are incompatible, such as CRAFT, HAT, RGT, ATD, etc. This can be discovered through trial and error.
+	2. Is your ONNX model static or dynamic? This is usually indicated by the trainer when you download it.
+	3. Does your model support FP16 or BF16? FP16 tends to be fastest, but it isn't compatible with all archs.
+3. Some of the more popular archs are discussed below, so if you know what arch you're using, skip there. The VideoJaNai interface also provides a helpeful overview.
+4. Once you've answered the questions in step 2, use the appropriate preset. For dynamic engine, it doesn't hurt to modify the target resolutions to match your source. For example, AniSD models should be used on 480p, 576p and other standard definition sources, so it doesn't make sense to target 1080p with a dynamic engine.
+	1. Example of a FP16 engine generation targeting SD sources: `--fp16 --minShapes=input:1x3x256x256 --optShapes=input:1x3x480x640 --maxShapes=input:1x3x576x720 --inputIOFormats=fp16:chw --outputIOFormats=fp16:chw --tacticSources=+CUDNN,-CUBLAS,-CUBLAS_LT --skipInference`. This sets the minimum resolution of the video to 256x256 (feel free to tweak, but there shouldn't be anything smaller than that), optimal resolution to 640x480 (note the resolutions in the command reverse width and height compared to how they're typically listed) and max resolution to 720x576.
+5. Once you start the upscale, the engine building should begin automatically. Be patient as it may take up to 30 minutes to complete this process.
 
-5.  Now, you'll want to run the command to convert to engine. Here are a few sample commands:
+## Architecture Overview
+
+Some archs have their own quirks for conversion. See below for an overview.
 
 ***
 
@@ -83,20 +90,17 @@ Note the use of `--bf16`. FP16 engine does **not** work with DAT2. You can custo
 
 **RealPLKSR**
 
-RealPLKSR works with dynamic engine and ONNX. Make sure to use FP16 engine, otherwise it'll be slower than using it with DML inference (at which point, might as well just use DML).
+Normal RealPLKSR (see below for RealPLKSR with dysample) works with dynamic engine and ONNX. Make sure to use FP16 engine, otherwise it'll be slower than using it with DML inference (at which point, might as well just use DML).
 
 `trtexec.exe --fp16 --onnx="2x_AniSD_AC_RealPLKSR_127500_fp32_FO_dynamic_FP16e.onnx" --optShapes=input:1x3x480x640 --saveEngine=2x_AniSD_AC_RealPLKSR_127500_fp32_FO_dynamic_FP16e.engine --inputIOFormats=fp32:chw --outputIOFormats=fp32:chw --tacticSources=+CUDNN --skipInference`
+
+However, note that RealPLKSR with dysample (should be indicated in the model description) does *not* support dynamic ONNX. Thus, you will need to convert to static ONNX, then use the static engine.
 
 > [!TIP]
 > Real PLKSR also supports DML inference, which isn't as fast as TRT inference, but is still a reasonably fast option. See below for further information on DML inference.
 
 ***
 
-6.  When you run the command, you should see a bunch of text spew out. Don't panic if it prints a bunch of errors-- all that matters is that you get a `.engine` file at the end. Be patient-- the engine building process can take up to 30 minutes.
-7.  When the engine building process is completed, you should see a `.engine` file next to your ONNX file. Drag both files into `JaNai Base Directory\mpv-upscale-2x_animejanai\vapoursynth64\plugins\models\animejanai`, so that the ONNX and engine files are both in the folder.
-8.  Open JaNai, and navigate to `ONNX Model Path`. Click `Select File` as shown in the earliest section of the guide. You should see the ONNX file you dragged in earlier. Select it.
-9.  Load videos and tweak whatever other settings you need to change. Then, hit `Upscale`. It should skip the engine building process and load the engine you dragged in, and start inference!
-10.  Enjoy your boosted inference speed!
 
 # 👀 DirectML for AniSD and Other Custom Models (Easy)
 
