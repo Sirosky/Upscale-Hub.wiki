@@ -2,7 +2,7 @@
 
 So you've upscaled a few videos, but maybe you have a specific source in mind that you would like to work on or maybe you just want to try your hand at training your own neural network model. Well, it has never been easier. This guide will assume that you have a nvidia GPU (mandatory, and preferably 8GB+ VRAM) and that you're on a recent Windows OS.
 
-We will be using [neosr](https://github.com/muslll/neosr). Trainner Redux is also a good alternative as well. Kim has ported this guide over to Trainner Redux [here](https://github.com/the-database/traiNNer-redux/wiki/%F0%9F%93%88-Training%E2%80%90a%E2%80%90Model%E2%80%90in%E2%80%90traiNNer%E2%80%90redux).
+We will be using [neosr](https://github.com/muslll/neosr). Trainner Redux is also a good alternative as well. Kim has ported this guide over to Trainner Redux [here](https://github.com/the-database/traiNNer-redux/wiki/%F0%9F%93%88-Training%E2%80%90a%E2%80%90Model%E2%80%90in%E2%80%90traiNNer%E2%80%90redux). As of 2025, I have experimented with both training platforms, and I think each has their pros/cons. It doesn't matter too much which you decide to pick, so I'd just pick one and get started. 😛 
 
 # Prerequisites
 
