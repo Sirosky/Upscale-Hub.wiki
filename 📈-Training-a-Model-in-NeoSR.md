@@ -10,7 +10,7 @@ Make sure you download each of the following, or have them installed on your sys
 
 - [Python 3.12](https://www.python.org/downloads/)
 - [CUDA](https://developer.nvidia.com/cuda-downloads?target_os=Windows&target_arch=x86_64&target_version=11)
-- [Pytorch 2.0 and TorchVision](https://pytorch.org/get-started/locally/): the defaults should work: Stable, Windows, pip, Python and either CUDA version.
+- [Pytorch 2.0 and TorchVision](https://pytorch.org/get-started/locally/): the defaults should work: Stable, Windows, pip, Python and either CUDA version. As of 1/19/2025, neosr should install this automatically.
 - [chaiNNer](/C:/Program%20Files/Joplin/resources/app.asar/chainner.app "chainner.app"): not a requirement per se, but I consider it basically mandatory for dataset preparation.
 
 # Building a Dataset
@@ -92,7 +92,7 @@ _An example of a synthetic HR-- remember, don't overdo the alterations made to t
 
 This is the opposite of synthetic HRs-- you generate LRs from existing HRs. This is typically done by downscaling by .50% or 25% (depending on the scale of your model), then applying degradations. Fortunately, degradations can be easily applied through something such as Kim's [dataset destroyer](https://github.com/Kim2091/helpful-scripts/tree/main/Dataset%20Destroyer) or umzi's [dataset destroyer](https://github.com/umzi2/wtp_dataset_destroyer/tree/master) (a bit more complicated, but more features). Some degradations can be applied through chaiNNer as well. Power users will often also leverage AviSynth or VapourSynth to assist with degradations. Typically, you'll want to ensure your synthetic HRs have at least blur and some form of compression applied. That way, the model trained will learn to deblur (sharpen basically) and fix compression artifacting.
 
-A common pitfall to avoid when using synthetic LRs is overzealous application of compression and blur. While it's important to make sure the model learns to deal with compression artifacting, applying too much compression will hurt model's ability to retain details. Similarly, too much blur will hurt detail retention and confuse the model during the training process. It'll also cause oversharpening, which is rarely desireable. So in essence, keep a balance!
+A common pitfall to avoid when using synthetic LRs is overzealous application of compression and blur. While it's important to make sure the model learns to deal with compression artifacting, applying too much compression will hurt model's ability to retain details. Similarly, too much blur will hurt detail retention and confuse the model during the training process. It'll also cause oversharpening, which is rarely desirable. So in essence, keep a balance!
 
 https://github.com/Sirosky/Upscale-Hub/assets/2752448/345279bf-b988-4fd1-aea9-ef9e6570cb2a
 
@@ -134,12 +134,9 @@ Architectures, or archs, are essentially frameworks for super resolution work. F
 
 Now that you have a dataset, the next step will be to install the actual training platform to train your models on. There are a few options out there, but neosr is the newest and most updated. It's also the most-well documented which makes life so much easier.
 
-1.  Download neosr per the [installation instructions](https://github.com/muslll/neosr#installation).
-    1.  If you don't know how command line works, all you have to do is navigate to your folder where you want to install.
-    2.  In the windows explorer bar, type `cmd` and hit Enter. Command prompt should pop up.
-    3.  Copy `git clone https://github.com/muslll/neosr` and then press RMB in command prompt to paste the command in.
-    4.  Press enter, and you should see the download begin.
-2.  You should have installed all the prerequisites earlier, but install them now if not.
+1.  Download neosr per the [installation script](https://github.com/neosr-project/neosr/wiki/Installation-Instructions).
+2.  The command will automatically create a virtual environment (venv). No need to create a venv separately.
+3.  On Windows, neosr will automatically be installed to the C:/User/Desktop folder. However, you can move the installation folder wherever you want afterwards, it's full portable.
 
 # Creating a Config
 
@@ -174,10 +171,10 @@ _You should see graphs like the above when opening the tensorboard page._
 
 # Start Training!
 
-Now that you have a dataset created, a neosr installed and a config set up, it's finally time to begin training! Return to your neosr base folder, launch cmd again, and paste in the following: `python train.py -opt options/train_compact.toml`. Note that if you changed the name of the default compact config, you'll have to update the command accordingly.
+Now that you have a dataset created, a neosr installed and a config set up, it's finally time to begin training! Return to your neosr base folder, launch cmd again, and paste in the following: `neosr-train options/train_compact.toml`. Note that if you changed the name of the default compact config, you'll have to update the command accordingly.
 
 - If you want to end training, press Ctrl+C.
-- If you want to resume training, you can set a resume state in the config file (found in the `experiments` > folder with your model name > `training_states`) or simply use `--auto_resume` , such as `python train.py -opt options/train_compact.toml --auto_resume` as your training command to start from the last stopped point.
+- If you want to resume training, you can set a resume state in the config file (found in the `experiments` > folder with your model name > `training_states`) or simply use `--auto_resume` , such as `neosr-train options/train_compact.toml --auto_resume` as your training command to start from the last stopped point.
 
 If all is working as intended, you should see something like this. 
 
