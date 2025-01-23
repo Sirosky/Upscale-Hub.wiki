@@ -19,7 +19,9 @@ The dataset is probably the single most important component that goes into your 
 
 ## Image Selection
 
-An oft-overlooked step to dataset construction is selecting a good variety of images that contain useful information for the model to learn. Images that are very simple, such as a picture of a featureless white wall, probably won't do much for your model (unless you're training a model on featureless white walls). Curated datasets such as Nomos will filter out low-information images, but otherwise, you'll have to do it yourself.
+An oft-overlooked step to dataset construction is selecting a good variety of images that contain useful information for the model to learn. First off, you want to avoid duplicative or very similar images to maximize the diversity of data the model is exposed to. [czkawka](https://github.com/qarmin/czkawka) is a good tool to filter out duplicative/very similar images. But feel free to do the work manually if you prefer to suffer. 😂
+
+Images that are very simple, such as a picture of a featureless white wall, probably won't do much for your model (unless you're training a model on featureless white walls). Curated datasets such as Nomos will filter out low-information images, but otherwise, you'll have to do it yourself.
 
 On this subject, [musl](https://github.com/muslll), the developer of neosr, prepared the following examples and his thoughts.
 
