@@ -21,7 +21,7 @@ NCNN and ONNX are commonly used as part of inferencing / upscaling process, with
 3. Under the "Load Model" node, select the model you would like to convert. Everything else can be left on default unless you know what you're doing.
 4. Hit the run button, and done!
 
-# Huggingface Conversion (Cloud)
+# Huggingface Conversion (Cloud; ONNX Only)
 
 1. Visit the [HF space here](https://huggingface.co/spaces/Zarxrax/sisr2onnx) created by community member Zarxrax.
 
