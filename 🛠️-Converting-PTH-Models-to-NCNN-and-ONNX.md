@@ -4,9 +4,9 @@ This guide covers the conversion of PTH models to ONNX or NCNN. For the uninitia
 
 NCNN and ONNX are commonly used as part of inferencing / upscaling process, with NCNN typically being used by those with AMD GPUs, while ONNX can be used by both AMD and NVIDIA GPUs. In particular, ONNX is very common used for TensorRT inference on NVIDIA GPUs, which provides a significant boost to inference speed.
 
-# Prerequisites
+# Chainner Conversion (Local)
 
--  This guide assumes that you have chaiNNer installed-- if not, you can follow [the guide here](https://github.com/Sirosky/Upscale-Hub/wiki/%E2%9A%99%EF%B8%8F-chaiNNer-Quickstart-Guide).
+-  if you don't have chaiNNer installed, you can follow [the guide here](https://github.com/Sirosky/Upscale-Hub/wiki/%E2%9A%99%EF%B8%8F-chaiNNer-Quickstart-Guide).
 
 # Instructions
 
@@ -20,3 +20,13 @@ NCNN and ONNX are commonly used as part of inferencing / upscaling process, with
 
 3. Under the "Load Model" node, select the model you would like to convert. Everything else can be left on default unless you know what you're doing.
 4. Hit the run button, and done!
+
+# Huggingface Conversion (Cloud)
+
+1. Drag your .PTH file onto the big conversion box.
+
+2. The File information should process, and say something like `{'architecture_name': 'ESRGAN', 'input_channels': 3, 'output_channels': 3, 'scale': 1, 'tags': ['64nf', '23nb'], 'supports_fp16': True}`.
+
+3. Hit Convert!
+
+*Typically, you won't need to adjust settings. However, if there are issues with the ONNX, try static shapes or opset 17.*
