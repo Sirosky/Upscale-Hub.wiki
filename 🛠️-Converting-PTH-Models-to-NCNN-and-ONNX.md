@@ -8,7 +8,7 @@ NCNN and ONNX are commonly used as part of inferencing / upscaling process, with
 
 -  if you don't have chaiNNer installed, you can follow [the guide here](https://github.com/Sirosky/Upscale-Hub/wiki/%E2%9A%99%EF%B8%8F-chaiNNer-Quickstart-Guide).
 
-# Instructions
+## Instructions
 
 1.  For converting into ONNX, [download the chain here](https://github.com/Sirosky/Upscale-Hub/blob/main/Chains/PTH%20to%20ONNX.chn). For converting to NCNN, [download the chain here](https://github.com/Sirosky/Upscale-Hub/blob/main/Chains/PTH%20to%20NCNN.chn). Make sure to hit the "Download raw file" button as seen below.
 
@@ -22,6 +22,8 @@ NCNN and ONNX are commonly used as part of inferencing / upscaling process, with
 4. Hit the run button, and done!
 
 # Huggingface Conversion (Cloud)
+
+1. Visit the [HF space here](https://huggingface.co/spaces/Zarxrax/sisr2onnx) created by community member Zarxrax.
 
 1. Drag your .PTH file onto the big conversion box.
 
